@@ -806,7 +806,13 @@
         });
       });
 
-      // Simulateur intelligent : base aérienne + dernier km (base transport interne * 1.25 sans afficher la marge)
+      // Configuration API tarifaire (laisser "" pour utiliser le barème par défaut intégré)
+      const RATE_API_CONFIG = {
+        url: "", // Ex. : "https://votre-endpoint-tarifs.example/rates"
+        timeoutMs: 3500
+      };
+
+      // Simulateur intelligent : base aérienne + dernier km (API si renseignée, sinon défaut * 1.25 codé en dur)
       const AIR_RATES = {
         standard: { name: "Standard", rate: 13, min: 13 },
         confort: { name: "Confort", rate: 16.25, min: 16.25 },
@@ -816,9 +822,8 @@
         FR: "France", BE: "Belgique", CH: "Suisse", DE: "Allemagne",
         GB: "Royaume-Uni", CA: "Canada", US: "États-Unis", RE: "La Réunion", INT: "International"
       };
-      // Barèmes internes de référence par tranche de poids (en €), majorés automatiquement de 25 % en interne
-      const MARGIN_FACTOR = 1.25;
-      const ZONE_TIERS = {
+      const DEFAULT_MARGIN_RATE = 1.25;
+      const DEFAULT_ZONE_TIERS = {
         FR: [
           { max: 1, base: 8.8 }, { max: 2, base: 10.5 }, { max: 5, base: 15.6 },
           { max: 10, base: 22.8 }, { max: 30, base: 33.5 }
@@ -837,7 +842,7 @@
         ]
       };
 
-      function getLastMileEstimate(country, city, weight) {
+      function getDefaultLastMileBase(country, city, weight) {
         const c = (country || "FR").toUpperCase();
         const cityNorm = (city || "").trim().toLowerCase();
         let group = "WORLD";
@@ -845,15 +850,35 @@
         else if (["BE", "CH", "DE", "GB"].includes(c)) group = "EUROPE";
         else if (c === "RE") group = "DOM";
 
-        const tiers = ZONE_TIERS[group];
+        const tiers = DEFAULT_ZONE_TIERS[group];
         let base = tiers[tiers.length - 1].base;
         for (const t of tiers) {
           if (weight <= t.max) { base = t.base; break; }
         }
-        // Ajustement léger pour les villes parisiennes / petite couronne
         const isParis = c === "FR" && (cityNorm.includes("paris") || /^75|92|93|94/.test(cityNorm));
         if (isParis) base *= 0.92;
-        return base * MARGIN_FACTOR;
+        return base;
+      }
+
+      async function fetchApiLastMileBase(country, city, weight, signal) {
+        const endpoint = (RATE_API_CONFIG.url || "").trim();
+        if (!endpoint) return null;
+
+        const sep = endpoint.includes("?") ? "&" : "?";
+        const query = `${sep}country=${encodeURIComponent(country)}&city=${encodeURIComponent(city)}&weight=${encodeURIComponent(weight)}`;
+        const res = await fetch(endpoint + query, {
+          method: "GET",
+          headers: { "Accept": "application/json" },
+          signal
+        });
+        if (!res.ok) throw new Error("API tarifaire indisponible");
+
+        const data = await res.json();
+        const raw = Number(
+          data?.basePriceEur ?? data?.priceEur ?? data?.price ?? data?.amount ?? data?.data?.priceEur
+        );
+        if (!Number.isFinite(raw) || raw < 0) throw new Error("Réponse API invalide");
+        return raw;
       }
 
       const countryEl = document.getElementById("simCountry");
@@ -871,7 +896,12 @@
       const fmt = (n) => n.toFixed(2).replace(".", ",") + " €";
       const fmtKg = (n) => n.toFixed(n % 1 === 0 ? 0 : 1).replace(".", ",") + " kg";
 
-      function updateSim() {
+      let simDebounceTimer = null;
+      let simAbortController = null;
+      let simRequestSeq = 0;
+
+      async function updateSim() {
+        const reqId = ++simRequestSeq;
         let w = parseFloat(weightEl.value);
         if (isNaN(w) || w <= 0) w = 0.1;
         const checked = document.querySelector('input[name="simFormula"]:checked');
@@ -883,7 +913,25 @@
         const countryCode = countryEl.value;
         const countryName = COUNTRY_NAMES[countryCode] || "International";
         const city = (cityEl.value || "").trim() || "Destination";
-        const lastMile = getLastMileEstimate(countryCode, city, w);
+
+        let baseLastMile = getDefaultLastMileBase(countryCode, city, w);
+
+        if ((RATE_API_CONFIG.url || "").trim()) {
+          if (simAbortController) simAbortController.abort();
+          simAbortController = new AbortController();
+          const timer = setTimeout(() => simAbortController.abort(), RATE_API_CONFIG.timeoutMs);
+          try {
+            const apiBase = await fetchApiLastMileBase(countryCode, city, w, simAbortController.signal);
+            if (typeof apiBase === "number") baseLastMile = apiBase;
+          } catch (_) {
+            // Repli silencieux sur le barème par défaut si l'API est absente ou en erreur
+          } finally {
+            clearTimeout(timer);
+          }
+          if (reqId !== simRequestSeq) return;
+        }
+
+        const lastMile = baseLastMile * DEFAULT_MARGIN_RATE;
         const total = air + lastMile;
 
         simDestLabel.textContent = `${countryName} · ${city}`;
@@ -896,9 +944,14 @@
         presets.forEach((p) => p.classList.toggle("active", parseFloat(p.dataset.weight) === w));
       }
 
+      function scheduleUpdateSim() {
+        clearTimeout(simDebounceTimer);
+        simDebounceTimer = setTimeout(updateSim, 180);
+      }
+
       countryEl.addEventListener("change", updateSim);
-      cityEl.addEventListener("input", updateSim);
-      weightEl.addEventListener("input", updateSim);
+      cityEl.addEventListener("input", scheduleUpdateSim);
+      weightEl.addEventListener("input", scheduleUpdateSim);
       document.querySelectorAll('input[name="simFormula"]').forEach((r) => r.addEventListener("change", updateSim));
       presets.forEach((p) => p.addEventListener("click", () => { weightEl.value = p.dataset.weight; updateSim(); }));
       updateSim();
@@ -919,28 +972,40 @@
         });
       });
 
-      // Formulaire de devis
+      // Formulaire de devis : récapitulatif + ouverture automatique du client mail vers jacky.rakotomalala23@gmail.com
+      const QUOTE_RECIPIENT_EMAIL = "jacky.rakotomalala23@gmail.com";
       const qForm = document.getElementById("quoteForm");
       const sBox = document.getElementById("summaryBox");
       const sTxt = document.getElementById("summaryText");
       const copyBtn = document.getElementById("copyBtn");
       qForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        sTxt.textContent =
-          `DEMANDE DE DEVIS — MON COLIS
-` +
-          `Nom : ${document.getElementById("qName").value.trim()}
-` +
-          `Contact : ${document.getElementById("qContact").value.trim()}
-` +
-          `Destination : ${document.getElementById("qDest").value.trim()}
-` +
-          `Poids : ${document.getElementById("qWeight").value.trim()} kg
-` +
-          `Formule : ${document.getElementById("qFormula").value}
-` +
-          `Précisions : ${document.getElementById("qNotes").value.trim() || "Aucune"}`;
+        const name = document.getElementById("qName").value.trim();
+        const contact = document.getElementById("qContact").value.trim();
+        const dest = document.getElementById("qDest").value.trim();
+        const weight = document.getElementById("qWeight").value.trim();
+        const formula = document.getElementById("qFormula").value;
+        const notes = document.getElementById("qNotes").value.trim() || "Aucune";
+        const estimatedTotal = (simTotal.textContent || "").trim();
+
+        const bodyText =
+          `Bonjour Mon Colis,\n\n` +
+          `Voici ma demande de devis :\n` +
+          `- Nom : ${name}\n` +
+          `- Contact : ${contact}\n` +
+          `- Destination : ${dest}\n` +
+          `- Poids : ${weight} kg\n` +
+          `- Formule : ${formula}\n` +
+          `- Estimation affichée : ${estimatedTotal}\n` +
+          `- Précisions : ${notes}`;
+
+        sTxt.textContent = bodyText;
         sBox.classList.add("show");
+
+        const subject = encodeURIComponent(`Demande de devis Mon Colis — ${dest} (${weight} kg)`);
+        const body = encodeURIComponent(bodyText);
+        const mailtoUrl = `mailto:${QUOTE_RECIPIENT_EMAIL}?subject=${subject}&body=${body}`;
+        window.location.href = mailtoUrl;
       });
       copyBtn.addEventListener("click", () => {
         if (navigator.clipboard) {
