@@ -3,30 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mon Colis — Expédition de colis Madagascar → Europe par voie aérienne</title>
-  <meta name="description" content="Expédiez vos colis depuis Madagascar vers l'Europe par voie aérienne avec Mon Colis. Tarifs transparents pour Antananarivo → Paris, calculateur interactif et trois formules adaptées : Standard, Confort et Premium." />
+  <title>Mon Colis — Expédition aérienne Madagascar → France &amp; Réseau Mondial Colissimo</title>
+  <meta name="description" content="Expédiez vos colis d'Antananarivo vers la France (13 €/kg en Standard jusqu'à l'arrivée en France), puis livraison du dernier kilomètre via Colissimo de La Poste (+25 % de marge Mon Colis) vers la France et le réseau quasi mondial." />
   <meta property="og:title" content="Mon Colis — Vos colis voyagent. Votre tranquillité aussi." />
-  <meta property="og:description" content="Service d'expédition aérienne de colis au départ de Madagascar vers l'Europe. Simplicité, proximité et transparence des tarifs." />
+  <meta property="og:description" content="13 €/kg uniquement pour le trajet Antananarivo → arrivée en France. Dernier kilomètre (y compris villes parisiennes) sur tarif Colissimo de La Poste + 25 % de marge Mon Colis." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/logo-mon-colis.png" />
-  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <meta property="og:image" content="logo.png" />
+  <link rel="icon" type="image/png" href="logo.png" />
   <style>
     :root {
-      --ink: #171717;
-      --ink-soft: #2b2b2b;
-      --muted: #5f5b55;
+      --ink: #141414;
+      --ink-soft: #262626;
+      --muted: #5c5852;
       --ivory: #faf8f4;
       --sand: #f1ece3;
-      --sand-dark: #e4dccd;
+      --sand-dark: #e2d9ca;
       --white: #ffffff;
       --red: #d42b2b;
-      --red-dark: #b32222;
+      --red-dark: #b02020;
       --green: #0d7a4a;
-      --green-dark: #095f39;
-      --border: #e5dfd4;
-      --shadow-sm: 0 4px 16px rgba(23, 23, 23, 0.05);
-      --shadow-md: 0 14px 36px rgba(23, 23, 23, 0.08);
-      --shadow-lg: 0 24px 56px rgba(23, 23, 23, 0.12);
+      --green-dark: #085c37;
+      --border: #e4ddd1;
+      --shadow-sm: 0 4px 16px rgba(20, 20, 20, 0.05);
+      --shadow-md: 0 14px 36px rgba(20, 20, 20, 0.08);
+      --shadow-lg: 0 26px 60px rgba(20, 20, 20, 0.14);
       --radius-sm: 10px;
       --radius-md: 18px;
       --radius-lg: 26px;
@@ -39,181 +39,298 @@
     body { font-family: var(--font-sans); color: var(--ink); background: var(--ivory); line-height: 1.6; overflow-x: hidden; }
     img { max-width: 100%; height: auto; display: block; }
     a { color: inherit; text-decoration: none; }
-    button, input, select { font-family: inherit; font-size: 1rem; }
+    button, input, select, textarea { font-family: inherit; font-size: 1rem; }
 
     .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-dark); background: rgba(13, 122, 74, 0.08); padding: 6px 14px; border-radius: 999px; margin-bottom: 16px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--green-dark); background: rgba(13, 122, 74, 0.09); padding: 6px 14px; border-radius: 999px; margin-bottom: 16px; }
     .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(135deg, var(--red) 50%, var(--green) 50%); }
     h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); }
-    .section-title { font-size: clamp(1.9rem, 3.4vw, 2.75rem); font-weight: 800; margin-bottom: 14px; }
-    .section-lead { font-size: 1.06rem; color: var(--muted); max-width: 650px; }
-    .section-header { margin-bottom: 48px; }
+    .section-title { font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 800; margin-bottom: 14px; }
+    .section-lead { font-size: 1.05rem; color: var(--muted); max-width: 720px; }
+    .section-header { margin-bottom: 44px; }
     .section-header.center { text-align: center; }
     .section-header.center .section-lead { margin: 0 auto; }
-    section { padding: 88px 0; }
+    section { padding: 84px 0; position: relative; }
 
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 26px; border-radius: 999px; font-weight: 700; font-size: 0.96rem; border: 1.5px solid transparent; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease; white-space: nowrap; }
+    /* Tricolor accent */
+    .tricolor-bar { height: 4px; background: linear-gradient(90deg, var(--red) 0%, var(--red) 33.3%, var(--white) 33.3%, var(--white) 66.6%, var(--green) 66.6%, var(--green) 100%); }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 26px; border-radius: 999px; font-weight: 700; font-size: 0.95rem; border: 1.5px solid transparent; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease; white-space: nowrap; }
     .btn:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
-    .btn-primary { background: var(--ink); color: var(--white); box-shadow: 0 8px 20px rgba(23, 23, 23, 0.16); }
-    .btn-primary:hover { background: var(--ink-soft); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(23, 23, 23, 0.22); }
+    .btn-primary { background: var(--ink); color: var(--white); box-shadow: 0 8px 20px rgba(20, 20, 20, 0.16); }
+    .btn-primary:hover { background: var(--ink-soft); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(20, 20, 20, 0.24); }
     .btn-accent { background: var(--red); color: var(--white); box-shadow: 0 8px 20px rgba(212, 43, 43, 0.22); }
-    .btn-accent:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(212, 43, 43, 0.3); }
+    .btn-accent:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(212, 43, 43, 0.32); }
     .btn-outline { background: transparent; color: var(--ink); border-color: var(--sand-dark); }
     .btn-outline:hover { border-color: var(--ink); background: var(--white); transform: translateY(-2px); }
     .btn-sm { padding: 10px 20px; font-size: 0.88rem; }
 
-    .tricolor-bar { height: 4px; background: linear-gradient(90deg, var(--red) 0%, var(--red) 33.3%, var(--white) 33.3%, var(--white) 66.6%, var(--green) 66.6%, var(--green) 100%); }
-
-    .site-header { position: sticky; top: 0; z-index: 100; background: rgba(250, 248, 244, 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 20px; }
+    /* Header */
+    .site-header { position: sticky; top: 0; z-index: 100; background: rgba(250, 248, 244, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 18px; }
     .brand-link { display: flex; align-items: center; flex-shrink: 0; }
     .brand-logo { height: 48px; width: auto; object-fit: contain; }
-    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links { display: flex; align-items: center; gap: 24px; list-style: none; }
     .nav-links a { font-size: 0.92rem; font-weight: 600; color: var(--ink-soft); position: relative; transition: color 0.2s ease; }
     .nav-links a::after { content: ""; position: absolute; left: 0; bottom: -4px; width: 0; height: 2px; background: var(--red); transition: width 0.2s ease; }
     .nav-links a:hover { color: var(--ink); }
     .nav-links a:hover::after { width: 100%; }
-    .nav-cta { display: flex; align-items: center; gap: 12px; }
+    .nav-cta { display: flex; align-items: center; gap: 10px; }
     .menu-toggle { display: none; background: transparent; border: 1.5px solid var(--border); border-radius: 10px; padding: 8px 10px; cursor: pointer; color: var(--ink); }
     .mobile-menu { display: none; background: var(--white); border-bottom: 1px solid var(--border); padding: 16px 24px 24px; }
     .mobile-menu.open { display: block; }
     .mobile-menu ul { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; }
     .mobile-menu a { font-weight: 600; font-size: 1rem; display: block; padding: 4px 0; }
 
-    .hero { padding: 72px 0 88px; background: radial-gradient(circle at 85% 20%, rgba(212, 43, 43, 0.06), transparent 40%), radial-gradient(circle at 15% 80%, rgba(13, 122, 74, 0.06), transparent 45%), var(--ivory); }
-    .hero-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; align-items: center; gap: 56px; }
-    .hero-title { font-size: clamp(2.4rem, 4.8vw, 3.85rem); font-weight: 800; margin-bottom: 20px; }
+    /* Hero with 3D Interactive Stage */
+    .hero { padding: 68px 0 84px; background: radial-gradient(circle at 82% 18%, rgba(212, 43, 43, 0.07), transparent 42%), radial-gradient(circle at 14% 82%, rgba(13, 122, 74, 0.07), transparent 44%), var(--ivory); overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; align-items: center; gap: 52px; }
+    .hero-title { font-size: clamp(2.3rem, 4.6vw, 3.7rem); font-weight: 800; margin-bottom: 18px; }
     .hero-title span { color: var(--red); }
-    .hero-subtitle { font-size: 1.12rem; color: var(--muted); max-width: 540px; margin-bottom: 32px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 36px; }
-    .hero-pillars { display: flex; flex-wrap: wrap; gap: 20px; padding-top: 24px; border-top: 1px solid var(--border); }
-    .pillar-item { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 600; color: var(--ink-soft); }
+    .hero-subtitle { font-size: 1.1rem; color: var(--muted); max-width: 560px; margin-bottom: 24px; }
+
+    /* Clear pricing rule banner in Hero */
+    .clarity-banner {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-left: 5px solid var(--red);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      margin-bottom: 28px;
+      font-size: 0.94rem;
+      color: var(--ink-soft);
+      box-shadow: var(--shadow-sm);
+    }
+    .clarity-banner strong { color: var(--ink); }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .hero-pillars { display: flex; flex-wrap: wrap; gap: 18px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .pillar-item { display: flex; align-items: center; gap: 8px; font-size: 0.88rem; font-weight: 600; color: var(--ink-soft); }
     .pillar-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
 
-    .flight-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-lg); position: relative; overflow: hidden; }
+    /* 3D Perspective Card */
+    .tilt-stage { perspective: 1100px; }
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out, box-shadow 0.25s ease;
+      will-change: transform;
+    }
+    .flight-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
     .flight-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px; background: linear-gradient(90deg, var(--red) 0%, var(--red) 35%, #eee 35%, #eee 65%, var(--green) 65%, var(--green) 100%); }
-    .flight-route-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 24px; }
-    .flight-svg-wrap { background: var(--sand); border-radius: var(--radius-md); padding: 24px 16px; margin-bottom: 24px; }
+    .flight-route-badge { display: inline-flex; align-items: center; gap: 8px; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 20px; transform: translateZ(20px); }
+    .flight-svg-wrap { background: var(--sand); border-radius: var(--radius-md); padding: 22px 14px; margin-bottom: 20px; transform: translateZ(30px); }
     .plane-path { stroke-dasharray: 6 6; animation: dashMove 18s linear infinite; }
     @keyframes dashMove { to { stroke-dashoffset: -120; } }
-    .flight-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .flight-stat { background: var(--ivory); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px; }
-    .flight-stat-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 4px; }
-    .flight-stat-value { font-size: 1.05rem; font-weight: 800; color: var(--ink); }
 
-    .offers-section { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .offers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; align-items: stretch; margin-bottom: 64px; }
-    .offer-card { background: var(--ivory); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 36px 30px; display: flex; flex-direction: column; position: relative; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
-    .offer-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--sand-dark); }
+    .two-step-mini {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      transform: translateZ(25px);
+    }
+    .mini-box {
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+    }
+    .mini-box-step { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--green-dark); margin-bottom: 4px; }
+    .mini-box.step2 .mini-box-step { color: var(--red-dark); }
+    .mini-box-title { font-size: 0.96rem; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
+    .mini-box-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+
+    /* Explicit 2-Step Architecture Strip */
+    .split-section { background: var(--ink); color: var(--white); padding: 68px 0; }
+    .split-header { text-align: center; max-width: 760px; margin: 0 auto 40px; }
+    .split-header h2 { color: var(--white); font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 12px; }
+    .split-header p { color: rgba(255, 255, 255, 0.78); font-size: 1rem; }
+    .split-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: stretch; }
+    .split-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 28px 26px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .split-card:hover { transform: translateY(-4px); border-color: rgba(255, 255, 255, 0.32); }
+    .split-tag { display: inline-block; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
+    .split-tag.air { background: rgba(13, 122, 74, 0.28); color: #7ef0bb; }
+    .split-tag.lastmile { background: rgba(212, 43, 43, 0.28); color: #ffadad; }
+    .split-card h3 { color: var(--white); font-size: 1.32rem; margin-bottom: 10px; }
+    .split-card p { color: rgba(255, 255, 255, 0.8); font-size: 0.94rem; }
+    .split-plus { display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; color: rgba(255, 255, 255, 0.55); }
+
+    /* Offers Section */
+    .offers-section { background: var(--white); border-bottom: 1px solid var(--border); }
+    .offers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; align-items: stretch; margin-bottom: 52px; }
+    .offer-card {
+      background: var(--ivory);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .offer-card:hover { box-shadow: var(--shadow-md); border-color: var(--sand-dark); }
     .offer-card.recommended { background: var(--ink); color: var(--white); border-color: var(--ink); box-shadow: var(--shadow-lg); }
     .offer-card.recommended h3, .offer-card.recommended .offer-price { color: var(--white); }
     .offer-card.recommended .offer-desc, .offer-card.recommended .offer-min, .offer-card.recommended .offer-features li { color: rgba(255, 255, 255, 0.84); }
-    .offer-badge { position: absolute; top: -14px; left: 30px; background: var(--red); color: var(--white); font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; padding: 6px 14px; border-radius: 999px; box-shadow: 0 6px 16px rgba(212, 43, 43, 0.28); }
+    .offer-badge { position: absolute; top: -14px; left: 28px; background: var(--red); color: var(--white); font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; padding: 6px 14px; border-radius: 999px; box-shadow: 0 6px 16px rgba(212, 43, 43, 0.28); }
     .offer-name { font-size: 1.45rem; font-weight: 800; margin-bottom: 8px; }
-    .offer-desc { font-size: 0.94rem; color: var(--muted); margin-bottom: 24px; min-height: 44px; }
-    .offer-price-wrap { padding: 18px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+    .offer-desc { font-size: 0.93rem; color: var(--muted); margin-bottom: 22px; min-height: 44px; }
+    .offer-price-wrap { padding: 18px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 22px; }
     .offer-card.recommended .offer-price-wrap { border-color: rgba(255, 255, 255, 0.16); }
-    .offer-price { font-size: 2.3rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
-    .offer-price span { font-size: 1rem; font-weight: 600; opacity: 0.78; }
-    .offer-min { font-size: 0.84rem; color: var(--muted); margin-top: 6px; }
-    .offer-features { list-style: none; display: flex; flex-direction: column; gap: 13px; margin-bottom: 30px; flex-grow: 1; }
-    .offer-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.93rem; color: var(--ink-soft); }
+    .offer-price { font-size: 2.25rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
+    .offer-price span { font-size: 0.96rem; font-weight: 600; opacity: 0.78; }
+    .offer-subprice { font-size: 0.82rem; font-weight: 700; color: var(--red-dark); margin-top: 6px; }
+    .offer-card.recommended .offer-subprice { color: #ffadad; }
+    .offer-min { font-size: 0.83rem; color: var(--muted); margin-top: 6px; }
+    .offer-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; flex-grow: 1; }
+    .offer-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.91rem; color: var(--ink-soft); }
     .check-icon { width: 20px; height: 20px; border-radius: 50%; background: rgba(13, 122, 74, 0.12); color: var(--green-dark); display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 900; flex-shrink: 0; margin-top: 2px; }
     .offer-card.recommended .check-icon { background: rgba(13, 122, 74, 0.35); color: #79e6b2; }
-    .offer-note { font-size: 0.8rem; line-height: 1.45; padding: 12px 14px; border-radius: var(--radius-sm); background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.85); margin-bottom: 24px; }
+    .offer-note { font-size: 0.8rem; line-height: 1.45; padding: 12px 14px; border-radius: var(--radius-sm); background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14); color: rgba(255, 255, 255, 0.85); margin-bottom: 22px; }
     .offer-card:not(.recommended) .offer-note { background: var(--sand); border-color: var(--border); color: var(--muted); }
     .offer-card .btn { width: 100%; }
 
-    .comparison-wrap { background: var(--ivory); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; overflow-x: auto; }
-    .comparison-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 20px; }
-    table.comparison-table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 0.94rem; }
+    /* Comparison table */
+    .comparison-wrap { background: var(--ivory); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 30px; overflow-x: auto; }
+    .comparison-title { font-size: 1.2rem; font-weight: 800; margin-bottom: 18px; }
+    table.comparison-table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 0.93rem; }
     table.comparison-table th, table.comparison-table td { padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--border); }
-    table.comparison-table th { font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+    table.comparison-table th { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
     table.comparison-table th.col-rec, table.comparison-table td.col-rec { background: rgba(212, 43, 43, 0.04); font-weight: 600; }
     table.comparison-table tr:last-child td { border-bottom: none; }
 
+    /* Calculator Section */
     .calc-section { background: var(--sand); }
-    .calc-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 44px; box-shadow: var(--shadow-md); display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 44px; align-items: center; }
-    .calc-field { margin-bottom: 24px; }
+    .calc-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow-md); display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 40px; align-items: start; }
+    .calc-field { margin-bottom: 22px; }
     .calc-label { display: block; font-size: 0.88rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
-    .calc-select, .calc-input { width: 100%; padding: 14px 16px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); background: var(--ivory); color: var(--ink); font-weight: 600; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
-    .calc-select:focus, .calc-input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(23, 23, 23, 0.08); }
+    .calc-select, .calc-input, .calc-textarea { width: 100%; padding: 13px 15px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); background: var(--ivory); color: var(--ink); font-weight: 600; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+    .calc-select:focus, .calc-input:focus, .calc-textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(20, 20, 20, 0.08); }
     .weight-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .preset-btn { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--white); color: var(--ink-soft); font-size: 0.84rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; }
     .preset-btn:hover, .preset-btn.active { background: var(--ink); color: var(--white); border-color: var(--ink); }
     .formula-radios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .formula-radio { position: relative; }
     .formula-radio input { position: absolute; opacity: 0; pointer-events: none; }
-    .formula-radio label { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 14px 10px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--ivory); cursor: pointer; transition: all 0.2s ease; font-weight: 700; font-size: 0.9rem; }
+    .formula-radio label { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 13px 8px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); background: var(--ivory); cursor: pointer; transition: all 0.2s ease; font-weight: 700; font-size: 0.9rem; }
     .formula-radio label span { font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-top: 4px; }
     .formula-radio input:checked + label { background: var(--ink); color: var(--white); border-color: var(--ink); }
     .formula-radio input:checked + label span { color: rgba(255, 255, 255, 0.78); }
 
-    .calc-result { background: var(--ink); color: var(--white); border-radius: var(--radius-md); padding: 34px 30px; display: flex; flex-direction: column; justify-content: space-between; min-height: 320px; }
-    .calc-res-kicker { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255, 255, 255, 0.65); margin-bottom: 12px; }
-    .calc-res-price { font-size: clamp(2.4rem, 4vw, 3.2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 8px; }
-    .calc-res-meta { font-size: 0.95rem; color: rgba(255, 255, 255, 0.85); margin-bottom: 16px; }
-    .calc-min-badge { display: inline-block; font-size: 0.78rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: rgba(212, 43, 43, 0.25); color: #ffb8b8; margin-bottom: 18px; }
-    .calc-disclaimer { font-size: 0.82rem; color: rgba(255, 255, 255, 0.7); line-height: 1.45; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.15); margin-bottom: 20px; }
-    .calc-custom-quote { display: none; text-align: center; padding: 20px 0; }
-    .calc-custom-quote h3 { color: var(--white); font-size: 1.35rem; margin-bottom: 12px; }
-    .calc-custom-quote p { color: rgba(255, 255, 255, 0.8); font-size: 0.95rem; margin-bottom: 24px; }
+    .calc-result { background: var(--ink); color: var(--white); border-radius: var(--radius-md); padding: 32px 28px; display: flex; flex-direction: column; gap: 16px; }
+    .calc-res-kicker { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255, 255, 255, 0.65); }
+    .calc-res-price { font-size: clamp(2.2rem, 3.8vw, 3rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+    .calc-res-price small { font-size: 0.95rem; font-weight: 600; color: rgba(255, 255, 255, 0.75); }
+    .calc-res-meta { font-size: 0.94rem; color: rgba(255, 255, 255, 0.85); }
+    .calc-min-badge { display: inline-block; align-self: flex-start; font-size: 0.76rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: rgba(212, 43, 43, 0.26); color: #ffb8b8; }
+    .calc-breakdown {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .breakdown-row { display: flex; justify-content: space-between; gap: 12px; }
+    .breakdown-row span:first-child { color: rgba(255, 255, 255, 0.75); }
+    .breakdown-row span:last-child { font-weight: 700; text-align: right; }
+    .calc-disclaimer { font-size: 0.8rem; color: rgba(255, 255, 255, 0.72); line-height: 1.45; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
 
-    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-bottom: 28px; }
-    .step-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 32px 28px; box-shadow: var(--shadow-sm); }
-    .step-num { width: 44px; height: 44px; border-radius: 50%; background: var(--sand); color: var(--ink); font-weight: 800; font-size: 1.1rem; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 20px; border: 1.5px solid var(--sand-dark); }
-    .step-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
-    .step-card p { color: var(--muted); font-size: 0.95rem; }
+    /* Custom Quote Form Section */
+    .quote-section { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .quote-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: start; }
+    .quote-form-card {
+      background: var(--ivory);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      box-shadow: var(--shadow-sm);
+    }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .quote-summary-box {
+      display: none;
+      margin-top: 20px;
+      background: var(--white);
+      border: 1.5px solid var(--green);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+    }
+    .quote-summary-box.show { display: block; }
+    .quote-summary-box h4 { color: var(--green-dark); margin-bottom: 8px; font-size: 1.05rem; }
+    .quote-summary-box pre { white-space: pre-wrap; font-family: var(--font-sans); font-size: 0.88rem; color: var(--ink-soft); background: var(--sand); padding: 14px; border-radius: 8px; margin: 12px 0 16px; }
+    .quote-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Steps Section */
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-bottom: 24px; }
+    .step-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 30px 26px; box-shadow: var(--shadow-sm); transition: transform 0.25s ease; }
+    .step-card:hover { transform: translateY(-4px); }
+    .step-num { width: 44px; height: 44px; border-radius: 50%; background: var(--sand); color: var(--ink); font-weight: 800; font-size: 1.1rem; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 18px; border: 1.5px solid var(--sand-dark); }
+    .step-card h3 { font-size: 1.18rem; margin-bottom: 10px; }
+    .step-card p { color: var(--muted); font-size: 0.94rem; }
     .info-callout { background: var(--white); border-left: 4px solid var(--green); border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 18px 22px; font-size: 0.94rem; color: var(--ink-soft); }
 
-    .dest-section { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .dest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-    .dest-card { border-radius: var(--radius-lg); padding: 36px 32px; border: 1.5px solid var(--border); }
-    .dest-card.paris { background: var(--ivory); }
-    .dest-card.europe { background: var(--sand); }
-    .dest-tag { display: inline-block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; padding: 5px 12px; border-radius: 999px; margin-bottom: 16px; }
-    .dest-card.paris .dest-tag { background: rgba(13, 122, 74, 0.12); color: var(--green-dark); }
-    .dest-card.europe .dest-tag { background: rgba(212, 43, 43, 0.12); color: var(--red-dark); }
-    .dest-card h3 { font-size: 1.45rem; margin-bottom: 12px; }
-    .dest-card p { color: var(--muted); margin-bottom: 20px; font-size: 0.96rem; }
-
-    .faq-list { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
-    .faq-item { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; transition: border-color 0.2s ease; }
+    /* FAQ */
+    .faq-section { background: var(--sand); }
+    .faq-list { max-width: 840px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .faq-item { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
     .faq-question { width: 100%; padding: 20px 24px; background: transparent; border: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; text-align: left; font-size: 1.02rem; font-weight: 700; color: var(--ink); cursor: pointer; }
     .faq-icon { width: 28px; height: 28px; border-radius: 50%; background: var(--sand); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 700; flex-shrink: 0; transition: transform 0.25s ease, background-color 0.2s ease, color 0.2s ease; }
     .faq-item.active .faq-icon { transform: rotate(45deg); background: var(--ink); color: var(--white); }
     .faq-answer { display: none; padding: 0 24px 22px; color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
     .faq-item.active .faq-answer { display: block; }
 
-    .final-cta { background: var(--ink); color: var(--white); text-align: center; padding: 88px 0; }
+    /* Final CTA */
+    .final-cta { background: var(--ink); color: var(--white); text-align: center; padding: 84px 0; }
     .final-cta h2 { color: var(--white); font-size: clamp(2rem, 3.8vw, 3rem); margin-bottom: 16px; }
-    .final-cta p { color: rgba(255, 255, 255, 0.78); max-width: 560px; margin: 0 auto 32px; font-size: 1.08rem; }
+    .final-cta p { color: rgba(255, 255, 255, 0.78); max-width: 580px; margin: 0 auto 30px; font-size: 1.06rem; }
 
-    .site-footer { background: var(--white); border-top: 1px solid var(--border); padding: 56px 0 36px; }
-    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+    /* Footer */
+    .site-footer { background: var(--white); border-top: 1px solid var(--border); padding: 52px 0 32px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; margin-bottom: 36px; }
     .footer-logo { height: 52px; width: auto; margin-bottom: 14px; }
-    .footer-desc { color: var(--muted); font-size: 0.93rem; max-width: 360px; }
-    .footer-title { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); margin-bottom: 16px; }
+    .footer-desc { color: var(--muted); font-size: 0.93rem; max-width: 380px; }
+    .footer-title { font-size: 0.84rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); margin-bottom: 14px; }
     .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.92rem; color: var(--muted); }
     .footer-links a:hover { color: var(--red); }
-    .footer-bottom { padding-top: 24px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.86rem; color: var(--muted); }
+    .footer-bottom { padding-top: 22px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.86rem; color: var(--muted); }
 
+    /* Sticky mobile bar */
     .mobile-sticky-cta { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 90; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); border-top: 1px solid var(--border); padding: 12px 18px; box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.08); }
     .mobile-sticky-cta .btn { width: 100%; }
 
+    /* Scroll Reveal */
     .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; transition: none; }
       .plane-path { animation: none; }
-      * { transition-duration: 0.01ms !important; }
+      .tilt-card { transform: none !important; }
     }
 
     @media (max-width: 1024px) {
-      .hero-grid, .calc-card { grid-template-columns: 1fr; }
+      .hero-grid, .calc-card, .quote-grid { grid-template-columns: 1fr; }
       .offers-grid { grid-template-columns: 1fr; max-width: 560px; margin-left: auto; margin-right: auto; }
-      .steps-grid, .dest-grid { grid-template-columns: 1fr; }
+      .split-grid { grid-template-columns: 1fr; }
+      .split-plus { padding: 4px 0; }
+      .steps-grid { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 768px) {
@@ -221,8 +338,8 @@
       .menu-toggle { display: inline-flex; }
       section { padding: 64px 0; }
       .hero { padding: 48px 0 64px; }
-      .calc-card { padding: 28px 20px; }
-      .formula-radios { grid-template-columns: 1fr; }
+      .calc-card, .quote-form-card { padding: 26px 20px; }
+      .formula-radios, .form-row-2, .two-step-mini { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr; }
       body { padding-bottom: 72px; }
       .mobile-sticky-cta { display: block; }
@@ -231,22 +348,24 @@
 </head>
 <body>
   <div class="tricolor-bar" aria-hidden="true"></div>
+
+  <!-- Header -->
   <header class="site-header">
     <div class="container nav-inner">
       <a href="#accueil" class="brand-link" aria-label="Accueil Mon Colis">
-        <img src="assets/logo-mon-colis.png" alt="Logo officiel Mon Colis" class="brand-logo" />
+        <img src="logo.png" alt="Logo officiel Mon Colis" class="brand-logo" />
       </a>
       <nav aria-label="Navigation principale">
         <ul class="nav-links">
           <li><a href="#offres">Nos offres</a></li>
           <li><a href="#calculateur">Calculateur</a></li>
-          <li><a href="#comment-ca-marche">Comment ça marche</a></li>
-          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#devis">Devis personnalisé</a></li>
+          <li><a href="#comment-ca-marche">Processus</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </nav>
       <div class="nav-cta">
-        <a href="https://tally.so/forms/Qo02Nl" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Déclarer mon colis</a>
+        <a href="https://tally.so/r/Qo02Nl" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Déclarer mon colis</a>
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -259,178 +378,255 @@
     <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
       <ul>
         <li><a href="#offres">Nos offres</a></li>
-        <li><a href="#calculateur">Calculateur de tarif</a></li>
+        <li><a href="#calculateur">Calculateur</a></li>
+        <li><a href="#devis">Devis personnalisé</a></li>
         <li><a href="#comment-ca-marche">Comment ça marche</a></li>
-        <li><a href="#destinations">Destinations</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
-      <a href="https://tally.so/forms/Qo02Nl" target="_blank" rel="noopener noreferrer" class="btn btn-accent" style="width:100%;">Déclarer mon colis</a>
+      <a href="https://tally.so/r/Qo02Nl" target="_blank" rel="noopener noreferrer" class="btn btn-accent" style="width:100%;">Déclarer mon colis</a>
     </div>
   </header>
 
   <main>
+    <!-- Hero -->
     <section class="hero" id="accueil">
       <div class="container hero-grid">
         <div class="reveal">
-          <div class="eyebrow">Expédition aérienne · Madagascar → Europe</div>
+          <div class="eyebrow">Madagascar → France → Réseau mondial Colissimo</div>
           <h1 class="hero-title">Vos colis voyagent.<br />Votre <span>tranquillité</span> aussi.</h1>
-          <p class="hero-subtitle">De Madagascar vers l'Europe, Mon Colis vous accompagne dans l'expédition de vos colis par voie aérienne avec des formules claires, adaptées à vos besoins et à votre budget.</p>
+          <p class="hero-subtitle">
+            Expédition aérienne au départ d'Antananarivo vers la France, puis livraison du dernier kilomètre via <strong>Colissimo de La Poste</strong> (couverture quasi mondiale).
+          </p>
+
+          <div class="clarity-banner">
+            <strong>Transparence totale :</strong> le tarif de base de <strong>13 €/kg (Standard)</strong> couvre <strong>uniquement le transport aérien d'Antananarivo jusqu'à l'arrivée en France</strong>. Pour la suite — <strong>y compris dans les villes parisiennes</strong> — la livraison du dernier kilomètre est facturée en supplément selon le <strong>tarif Colissimo de La Poste + 25 % de marge Mon Colis</strong>.
+          </div>
+
           <div class="hero-actions">
-            <a href="#offres" class="btn btn-outline">Découvrir nos offres</a>
-            <a href="https://tally.so/forms/Qo02Nl" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Déclarer mon colis <span aria-hidden="true">→</span></a>
+            <a href="#devis" class="btn btn-outline">Demander un devis</a>
+            <a href="https://tally.so/r/Qo02Nl" target="_blank" rel="noopener noreferrer" class="btn btn-accent">
+              Déclarer mon colis <span aria-hidden="true">→</span>
+            </a>
           </div>
           <div class="hero-pillars">
-            <div class="pillar-item"><span class="pillar-dot"></span>Démarches simples</div>
-            <div class="pillar-item"><span class="pillar-dot"></span>Tarifs transparents</div>
-            <div class="pillar-item"><span class="pillar-dot"></span>Proximité client</div>
-            <div class="pillar-item"><span class="pillar-dot"></span>3 niveaux de service</div>
+            <div class="pillar-item"><span class="pillar-dot"></span>Entrée systématique en France</div>
+            <div class="pillar-item"><span class="pillar-dot"></span>Couverture quasi mondiale Colissimo</div>
+            <div class="pillar-item"><span class="pillar-dot"></span>Tarif décomposé sans surprise</div>
           </div>
         </div>
-        <div class="hero-visual reveal">
-          <div class="flight-card" aria-label="Trajet aérien Madagascar vers Europe">
-            <div class="flight-route-badge"><span>Voie aérienne exclusivement</span><span>•</span><span>Mada → Europe</span></div>
+
+        <div class="tilt-stage reveal">
+          <div class="flight-card tilt-card" data-tilt aria-label="Schéma 3D interactif du trajet en 2 étapes">
+            <div class="flight-route-badge"><span>Trajet en 2 étapes</span><span>•</span><span>Voie aérienne</span></div>
             <div class="flight-svg-wrap">
-              <svg viewBox="0 0 380 150" width="100%" role="img" aria-label="Illustration du trajet aérien d'Antananarivo vers Paris">
+              <svg viewBox="0 0 380 150" width="100%" role="img" aria-label="Trajet d'Antananarivo vers la France puis dernier kilomètre Colissimo">
                 <defs>
                   <linearGradient id="routeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                     <stop offset="0%" stop-color="#0d7a4a" />
-                    <stop offset="50%" stop-color="#171717" />
+                    <stop offset="55%" stop-color="#141414" />
                     <stop offset="100%" stop-color="#d42b2b" />
                   </linearGradient>
                 </defs>
-                <path d="M 48 112 Q 190 8 332 48" fill="none" stroke="url(#routeGrad)" stroke-width="3" class="plane-path" />
-                <circle cx="48" cy="112" r="8" fill="#0d7a4a" />
-                <circle cx="48" cy="112" r="14" fill="rgba(13, 122, 74, 0.16)" />
-                <text x="48" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#171717">TNR</text>
-                <text x="48" y="149" text-anchor="middle" font-size="9" fill="#5f5b55">Antananarivo</text>
-                <g transform="translate(186, 40) rotate(-8)">
-                  <path d="M-12 2 L12 -4 L4 2 L10 9 L5 10 L-1 4 L-9 6 L-11 4 L-4 2 Z" fill="#d42b2b" />
+                <!-- Step 1 arc -->
+                <path d="M 42 110 Q 140 16 232 62" fill="none" stroke="url(#routeGrad)" stroke-width="3.2" class="plane-path" />
+                <!-- Step 2 arc (Colissimo last mile) -->
+                <path d="M 232 62 Q 290 42 338 82" fill="none" stroke="#d42b2b" stroke-width="2.6" stroke-dasharray="4 4" />
+                <!-- Nodes -->
+                <circle cx="42" cy="110" r="8" fill="#0d7a4a" />
+                <text x="42" y="134" text-anchor="middle" font-size="11" font-weight="700" fill="#141414">TNR</text>
+                <text x="42" y="146" text-anchor="middle" font-size="9" fill="#5c5852">Antananarivo</text>
+
+                <circle cx="232" cy="62" r="8" fill="#141414" />
+                <text x="232" y="86" text-anchor="middle" font-size="11" font-weight="700" fill="#141414">FRANCE</text>
+                <text x="232" y="98" text-anchor="middle" font-size="9" fill="#5c5852">Arrivée aérienne</text>
+
+                <circle cx="338" cy="82" r="8" fill="#d42b2b" />
+                <text x="338" y="106" text-anchor="middle" font-size="11" font-weight="700" fill="#141414">FINAL</text>
+                <text x="338" y="118" text-anchor="middle" font-size="9" fill="#5c5852">Colissimo</text>
+
+                <g transform="translate(132, 46) rotate(-12)">
+                  <path d="M-11 2 L11 -4 L4 2 L9 8 L5 9 L-1 4 L-8 6 L-10 4 L-3 2 Z" fill="#0d7a4a" />
                 </g>
-                <circle cx="332" cy="48" r="8" fill="#d42b2b" />
-                <circle cx="332" cy="48" r="14" fill="rgba(212, 43, 43, 0.16)" />
-                <text x="332" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="#171717">PAR</text>
-                <text x="332" y="85" text-anchor="middle" font-size="9" fill="#5f5b55">Paris (référence)</text>
               </svg>
             </div>
-            <div class="flight-stats">
-              <div class="flight-stat"><div class="flight-stat-label">Tarif de référence</div><div class="flight-stat-value">dès 13 € / kg</div></div>
-              <div class="flight-stat"><div class="flight-stat-label">Autres destinations</div><div class="flight-stat-value">Sur devis</div></div>
+            <div class="two-step-mini">
+              <div class="mini-box">
+                <div class="mini-box-step">Étape 1 · Aérien</div>
+                <div class="mini-box-title">dès 13 € / kg</div>
+                <div class="mini-box-desc">Antananarivo → arrivée en France uniquement.</div>
+              </div>
+              <div class="mini-box step2">
+                <div class="mini-box-step">Étape 2 · Dernier km</div>
+                <div class="mini-box-title">Colissimo + 25 %</div>
+                <div class="mini-box-desc">Y compris villes parisiennes &amp; monde entier.</div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Explicit 2-Step Split Banner -->
+    <section class="split-section" aria-label="Fonctionnement tarifaire en deux parties">
+      <div class="container">
+        <div class="split-header reveal">
+          <h2>Comment se décompose le prix de chaque envoi ?</h2>
+          <p>Pour éviter toute confusion, le coût total d'une expédition Mon Colis est toujours composé de deux parties distinctes, quelle que soit la formule choisie (Standard, Confort ou Premium).</p>
+        </div>
+        <div class="split-grid reveal">
+          <div class="split-card">
+            <span class="split-tag air">Partie 1 · Transport aérien Mon Colis</span>
+            <h3>Antananarivo → Arrivée en France</h3>
+            <p>Tarif au kilogramme selon votre formule : <strong>13,00 €/kg</strong> (Standard), <strong>16,25 €/kg</strong> (Confort) ou <strong>18,20 €/kg</strong> (Premium), avec un minimum de facturation équivalent à 1 kg. Cette partie couvre exclusivement l'acheminement jusqu'à l'arrivée en France.</p>
+          </div>
+          <div class="split-plus" aria-hidden="true">+</div>
+          <div class="split-card">
+            <span class="split-tag lastmile">Partie 2 · Dernier kilomètre</span>
+            <h3>Colissimo de La Poste + 25 % de marge</h3>
+            <p>Dès l'arrivée en France — <strong>y compris pour une livraison dans les villes parisiennes</strong> — le dernier kilomètre est opéré via Colissimo de La Poste. Le coût exact correspond au <strong>tarif Colissimo en vigueur + 25 % de marge pour Mon Colis</strong>, avec une couverture quasi mondiale.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Offers Section -->
     <section class="offers-section" id="offres">
       <div class="container">
         <div class="section-header center reveal">
           <div class="eyebrow">Nos formules</div>
-          <h2 class="section-title">Trois formules adaptées à vos envois</h2>
-          <p class="section-lead">Tarifs de référence exprimés pour une expédition <strong>Antananarivo → Paris</strong>. Chaque formule respecte un minimum de facturation correspondant à 1 kg.</p>
+          <h2 class="section-title">Trois formules adaptées à vos besoins</h2>
+          <p class="section-lead">
+            Les tarifs affichés ci-dessous correspondent à la <strong>Partie 1 (Antananarivo → arrivée en France)</strong>. Pour toutes les offres, la <strong>Partie 2 (dernier kilomètre via Colissimo de La Poste + 25 % de marge Mon Colis)</strong> s'ajoute automatiquement selon la destination finale.
+          </p>
         </div>
 
         <div class="offers-grid">
-          <article class="offer-card reveal">
+          <!-- Standard -->
+          <article class="offer-card tilt-card reveal" data-tilt>
             <h3 class="offer-name">Standard</h3>
-            <p class="offer-desc">La solution essentielle et simple pour expédier un colis depuis Madagascar vers Paris.</p>
+            <p class="offer-desc">La solution essentielle pour acheminer votre colis d'Antananarivo jusqu'à son arrivée en France.</p>
             <div class="offer-price-wrap">
-              <div class="offer-price">13 €<span> / kg</span></div>
-              <div class="offer-min">Minimum de facturation : <strong>13 €</strong> (dès 0,1 kg)</div>
+              <div class="offer-price">13,00 €<span> / kg</span></div>
+              <div class="offer-subprice">+ dernier km : tarif Colissimo + 25 %</div>
+              <div class="offer-min">Minimum partie aérienne : <strong>13,00 €</strong> (1 kg)</div>
             </div>
             <ul class="offer-features">
-              <li><span class="check-icon">✓</span>Expédition aérienne Madagascar → Paris</li>
-              <li><span class="check-icon">✓</span>Prise en charge simple et transparente</li>
-              <li><span class="check-icon">✓</span>Suivi de dossier via déclaration en ligne</li>
-              <li><span class="check-icon">✓</span>Exemples : 0,5 kg = 13 € · 1 kg = 13 € · 2 kg = 26 € · 5 kg = 65 €</li>
+              <li><span class="check-icon">✓</span>Transport aérien Antananarivo → arrivée en France</li>
+              <li><span class="check-icon">✓</span>Livraison finale France (villes parisiennes incluses) &amp; monde sur tarif Colissimo + 25 %</li>
+              <li><span class="check-icon">✓</span>Déclaration simple en ligne</li>
             </ul>
-            <a href="https://tally.so/forms/Qo02Nl" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Déclarer avec Standard</a>
+            <a href="https://tally.so/r/Qo02Nl" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Déclarer en Standard</a>
           </article>
 
-          <article class="offer-card recommended reveal">
+          <!-- Confort -->
+          <article class="offer-card recommended tilt-card reveal" data-tilt>
             <div class="offer-badge">Recommandée</div>
             <h3 class="offer-name">Confort</h3>
-            <p class="offer-desc">Standard +25 % : pour un dossier d'expédition enrichi avec la prise en compte de la valeur déclarée.</p>
+            <p class="offer-desc">Standard +25 % sur la partie aérienne, avec valeur déclarée au dossier d'expédition.</p>
             <div class="offer-price-wrap">
               <div class="offer-price">16,25 €<span> / kg</span></div>
-              <div class="offer-min">Minimum de facturation : <strong>16,25 €</strong></div>
+              <div class="offer-subprice">+ dernier km : tarif Colissimo + 25 %</div>
+              <div class="offer-min">Minimum partie aérienne : <strong>16,25 €</strong> (1 kg)</div>
             </div>
             <ul class="offer-features">
               <li><span class="check-icon">✓</span>Toutes les prestations de la formule Standard</li>
-              <li><span class="check-icon">✓</span>Option de protection / assurance (sous réserve de disponibilité, d'acceptation et de conditions contractuelles écrites)</li>
-              <li><span class="check-icon">✓</span>Prise en compte de la valeur déclarée dans le dossier d'expédition</li>
+              <li><span class="check-icon">✓</span>Prise en compte de la valeur déclarée au dossier</li>
+              <li><span class="check-icon">✓</span>Option de protection / assurance sous réserve de disponibilité, d'acceptation et de conditions écrites</li>
             </ul>
-            <div class="offer-note">La valeur déclarée ne constitue pas une assurance automatique ni une garantie d'indemnisation. Toute couverture dépend des conditions réelles de l'option proposée.</div>
-            <a href="https://tally.so/forms/Qo02Nl" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Déclarer avec Confort</a>
+            <div class="offer-note">La valeur déclarée n'est pas une assurance automatique. Toute couverture dépend des conditions contractuelles écrites de l'option.</div>
+            <a href="https://tally.so/r/Qo02Nl" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Déclarer en Confort</a>
           </article>
 
-          <article class="offer-card reveal">
+          <!-- Premium -->
+          <article class="offer-card tilt-card reveal" data-tilt>
             <h3 class="offer-name">Premium</h3>
-            <p class="offer-desc">Standard +40 % au total : une préparation renforcée et un scellage à l'aéroport d'Antananarivo.</p>
+            <p class="offer-desc">Standard +40 % au total sur la partie aérienne, avec préparation et scellage renforcés.</p>
             <div class="offer-price-wrap">
               <div class="offer-price">18,20 €<span> / kg</span></div>
-              <div class="offer-min">Minimum de facturation : <strong>18,20 €</strong></div>
+              <div class="offer-subprice">+ dernier km : tarif Colissimo + 25 %</div>
+              <div class="offer-min">Minimum partie aérienne : <strong>18,20 €</strong> (1 kg)</div>
             </div>
             <ul class="offer-features">
               <li><span class="check-icon">✓</span>Toutes les prestations de la formule Confort</li>
               <li><span class="check-icon">✓</span>Emballage renforcé</li>
               <li><span class="check-icon">✓</span>Scellage à l'aéroport d'Antananarivo</li>
-              <li><span class="check-icon">✓</span>Préparation renforcée du colis avant son départ</li>
+              <li><span class="check-icon">✓</span>Préparation renforcée du colis avant le départ</li>
             </ul>
-            <div class="offer-note">Le supplément de +40 % est calculé au total par rapport au tarif Standard (et non cumulé après +25 %).</div>
-            <a href="https://tally.so/forms/Qo02Nl" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Déclarer avec Premium</a>
+            <div class="offer-note">Le supplément de +40 % est calculé au total par rapport à Standard (et non cumulé après +25 %).</div>
+            <a href="https://tally.so/r/Qo02Nl" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Déclarer en Premium</a>
           </article>
         </div>
 
         <div class="comparison-wrap reveal">
-          <h3 class="comparison-title">Comparatif rapide (Antananarivo → Paris)</h3>
+          <h3 class="comparison-title">Tableau comparatif transparent</h3>
           <table class="comparison-table">
             <thead>
               <tr>
-                <th>Caractéristique</th>
+                <th>Élément</th>
                 <th>Standard</th>
                 <th class="col-rec">Confort (Recommandée)</th>
                 <th>Premium</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td>Tarif au kilogramme</td><td>13,00 € / kg</td><td class="col-rec">16,25 € / kg (+25 %)</td><td>18,20 € / kg (+40 % total)</td></tr>
-              <tr><td>Minimum de facturation</td><td>13,00 €</td><td class="col-rec">16,25 €</td><td>18,20 €</td></tr>
-              <tr><td>Prise en charge Madagascar → Paris</td><td>✓</td><td class="col-rec">✓</td><td>✓</td></tr>
-              <tr><td>Valeur déclarée au dossier</td><td>—</td><td class="col-rec">✓</td><td>✓</td></tr>
-              <tr><td>Option protection / assurance*</td><td>—</td><td class="col-rec">Sous conditions écrites</td><td>Sous conditions écrites</td></tr>
-              <tr><td>Emballage &amp; préparation renforcés</td><td>—</td><td class="col-rec">—</td><td>✓</td></tr>
-              <tr><td>Scellage à l'aéroport d'Antananarivo</td><td>—</td><td class="col-rec">—</td><td>✓</td></tr>
+              <tr>
+                <td>Partie 1 : Tana → arrivée en France</td>
+                <td>13,00 € / kg</td>
+                <td class="col-rec">16,25 € / kg (+25 %)</td>
+                <td>18,20 € / kg (+40 % total)</td>
+              </tr>
+              <tr>
+                <td>Minimum partie aérienne (1 kg)</td>
+                <td>13,00 €</td>
+                <td class="col-rec">16,25 €</td>
+                <td>18,20 €</td>
+              </tr>
+              <tr>
+                <td>Partie 2 : Dernier km (France incl. Paris &amp; Monde)</td>
+                <td>Colissimo + 25 %</td>
+                <td class="col-rec">Colissimo + 25 %</td>
+                <td>Colissimo + 25 %</td>
+              </tr>
+              <tr>
+                <td>Valeur déclarée au dossier</td>
+                <td>—</td>
+                <td class="col-rec">✓</td>
+                <td>✓</td>
+              </tr>
+              <tr>
+                <td>Emballage renforcé &amp; scellage aéroport Tana</td>
+                <td>—</td>
+                <td class="col-rec">—</td>
+                <td>✓</td>
+              </tr>
             </tbody>
           </table>
-          <p style="font-size:0.82rem;color:var(--muted);margin-top:12px;">* Sous réserve de disponibilité, d'acceptation et de conditions contractuelles écrites.</p>
         </div>
       </div>
     </section>
 
+    <!-- Interactive Calculator -->
     <section class="calc-section" id="calculateur">
       <div class="container">
         <div class="section-header center reveal">
-          <div class="eyebrow">Simulateur</div>
-          <h2 class="section-title">Estimez le coût de votre expédition</h2>
-          <p class="section-lead">Renseignez votre destination, le poids estimé de votre colis et la formule souhaitée pour obtenir une estimation immédiate.</p>
+          <div class="eyebrow">Calculateur interactif</div>
+          <h2 class="section-title">Estimez votre expédition en deux parties</h2>
+          <p class="section-lead">Calculez immédiatement la <strong>Partie 1 (Antananarivo → arrivée en France)</strong> et visualisez clairement le supplément <strong>Partie 2 (dernier kilomètre Colissimo + 25 %)</strong>.</p>
         </div>
+
         <div class="calc-card reveal">
           <div>
             <div class="calc-field">
-              <label class="calc-label" for="calcDestination">Destination</label>
-              <select id="calcDestination" class="calc-select">
-                <option value="paris">Paris (France) — Tarif de référence</option>
-                <option value="de">Allemagne — Sur devis personnalisé</option>
-                <option value="be">Belgique — Sur devis personnalisé</option>
-                <option value="es">Espagne — Sur devis personnalisé</option>
-                <option value="it">Italie — Sur devis personnalisé</option>
-                <option value="pt">Portugal — Sur devis personnalisé</option>
-                <option value="ch">Suisse — Sur devis personnalisé</option>
-                <option value="uk">Royaume-Uni — Sur devis personnalisé</option>
-                <option value="other">Autre destination en Europe — Sur devis</option>
+              <label class="calc-label" for="calcZone">Zone de livraison finale (après arrivée en France)</label>
+              <select id="calcZone" class="calc-select">
+                <option value="paris">Villes parisiennes / Île-de-France (Colissimo + 25 %)</option>
+                <option value="france">Autre ville en France métropolitaine (Colissimo + 25 %)</option>
+                <option value="europe">Europe (UE / Suisse / Royaume-Uni — Colissimo + 25 %)</option>
+                <option value="world">Reste du monde (Réseau quasi mondial Colissimo + 25 %)</option>
               </select>
             </div>
-            <div class="calc-field" id="weightField">
+
+            <div class="calc-field">
               <label class="calc-label" for="calcWeight">Poids estimé du colis (en kg)</label>
               <input type="number" id="calcWeight" class="calc-input" min="0.1" step="0.1" value="2" inputmode="decimal" />
               <div class="weight-presets" aria-label="Exemples de poids">
@@ -441,123 +637,183 @@
                 <button type="button" class="preset-btn" data-weight="10">10 kg</button>
               </div>
             </div>
-            <div class="calc-field" id="formulaField">
-              <span class="calc-label">Formule souhaitée</span>
+
+            <div class="calc-field">
+              <span class="calc-label">Formule choisie (Partie 1 : Tana → France)</span>
               <div class="formula-radios">
                 <div class="formula-radio"><input type="radio" id="formStandard" name="calcFormula" value="standard" /><label for="formStandard">Standard<span>13,00 €/kg</span></label></div>
                 <div class="formula-radio"><input type="radio" id="formConfort" name="calcFormula" value="confort" checked /><label for="formConfort">Confort<span>16,25 €/kg</span></label></div>
                 <div class="formula-radio"><input type="radio" id="formPremium" name="calcFormula" value="premium" /><label for="formPremium">Premium<span>18,20 €/kg</span></label></div>
               </div>
             </div>
-          </div>
-          <div class="calc-result" aria-live="polite">
-            <div id="calcParisResult">
-              <div class="calc-res-kicker">Estimation Antananarivo → Paris</div>
-              <div class="calc-res-price" id="resPrice">32,50 €</div>
-              <div class="calc-res-meta" id="resMeta">Formule Confort · 2,0 kg</div>
-              <div id="resMinBadge" class="calc-min-badge" style="display:none;">Minimum de facturation appliqué</div>
-              <p class="calc-disclaimer">Estimation indicative pour un envoi Antananarivo → Paris. Le tarif définitif est confirmé après examen des informations du colis.</p>
-              <a href="https://tally.so/forms/Qo02Nl" target="_blank" rel="noopener noreferrer" class="btn btn-accent" style="width:100%;">Déclarer ce colis</a>
+
+            <div class="calc-field">
+              <label class="calc-label" for="calcColissimo">Optionnel : si vous connaissez déjà le tarif Colissimo de La Poste (€)</label>
+              <input type="number" id="calcColissimo" class="calc-input" min="0" step="0.1" placeholder="Ex : 10,50 (laisser vide si inconnu)" inputmode="decimal" />
             </div>
-            <div id="calcCustomQuote" class="calc-custom-quote">
-              <div class="calc-res-kicker">Destination européenne</div>
-              <h3>Cette destination nécessite un devis personnalisé.</h3>
-              <p>Le calcul est basé sur le tarif du transporteur européen, auquel Mon Colis applique une marge de 25 %.</p>
-              <a href="https://tally.so/forms/Qo02Nl" target="_blank" rel="noopener noreferrer" class="btn btn-accent" style="width:100%;">Demander un devis</a>
+          </div>
+
+          <div class="calc-result" aria-live="polite">
+            <div class="calc-res-kicker" id="resZoneLabel">Villes parisiennes / Île-de-France</div>
+            <div class="calc-res-price" id="resTotalPrice">32,50 € <small>+ dernier km</small></div>
+            <div class="calc-res-meta" id="resMeta">Formule Confort · 2,0 kg (16,25 €/kg)</div>
+            <div id="resMinBadge" class="calc-min-badge" style="display:none;">Minimum 1 kg appliqué sur la partie aérienne</div>
+
+            <div class="calc-breakdown">
+              <div class="breakdown-row">
+                <span>1. Tana → arrivée en France</span>
+                <span id="bdAir">32,50 €</span>
+              </div>
+              <div class="breakdown-row">
+                <span>2. Dernier km (Colissimo + 25 %)</span>
+                <span id="bdLastMile">Sur devis précis</span>
+              </div>
+              <div class="breakdown-row" id="bdMarginRow" style="display:none;">
+                <span>Dont marge Mon Colis (25 %)</span>
+                <span id="bdMargin">0,00 €</span>
+              </div>
+            </div>
+
+            <p class="calc-disclaimer">
+              Les 13 €/kg (ou 16,25 € / 18,20 €) couvrent uniquement le trajet d'Antananarivo jusqu'à l'arrivée en France. Le dernier kilomètre (y compris villes parisiennes) dépend toujours du tarif réel Colissimo de La Poste + 25 %.
+            </p>
+            <a href="https://tally.so/r/Qo02Nl" target="_blank" rel="noopener noreferrer" class="btn btn-accent" style="width:100%;">Déclarer ce colis</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Quote Request Form -->
+    <section class="quote-section" id="devis">
+      <div class="container quote-grid">
+        <div class="reveal">
+          <div class="eyebrow">Devis personnalisé</div>
+          <h2 class="section-title">Demandez votre tarif complet tout compris</h2>
+          <p class="section-lead" style="margin-bottom:24px;">
+            Indiquez la ville ou le pays final (France, villes parisiennes, Europe ou reste du monde). Notre équipe calcule le tarif exact <strong>Colissimo de La Poste + 25 %</strong> et l'ajoute à la formule aérienne de votre choix.
+          </p>
+          <div class="info-callout">
+            <strong>Couverture quasi mondiale :</strong> tous les colis entrent d'abord en France par avion depuis Antananarivo, puis sont réexpédiés via le réseau Colissimo de La Poste vers votre adresse finale.
+          </div>
+        </div>
+
+        <div class="quote-form-card reveal">
+          <form id="quoteForm">
+            <div class="form-row-2">
+              <div class="calc-field">
+                <label class="calc-label" for="qName">Nom complet *</label>
+                <input type="text" id="qName" class="calc-input" required placeholder="Votre nom" />
+              </div>
+              <div class="calc-field">
+                <label class="calc-label" for="qContact">Email ou WhatsApp *</label>
+                <input type="text" id="qContact" class="calc-input" required placeholder="ex : +261 / email@..." />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="calc-field">
+                <label class="calc-label" for="qCountry">Pays de destination finale *</label>
+                <input type="text" id="qCountry" class="calc-input" required placeholder="France, Belgique, Canada..." />
+              </div>
+              <div class="calc-field">
+                <label class="calc-label" for="qCity">Ville / Code postal *</label>
+                <input type="text" id="qCity" class="calc-input" required placeholder="Ex : Paris 75015, Lyon..." />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="calc-field">
+                <label class="calc-label" for="qWeight">Poids estimé (kg) *</label>
+                <input type="number" id="qWeight" class="calc-input" min="0.1" step="0.1" value="2" required />
+              </div>
+              <div class="calc-field">
+                <label class="calc-label" for="qFormula">Formule souhaitée *</label>
+                <select id="qFormula" class="calc-select">
+                  <option value="Standard (13,00 €/kg)">Standard (13,00 €/kg + dernier km)</option>
+                  <option value="Confort (16,25 €/kg)" selected>Confort (16,25 €/kg + dernier km)</option>
+                  <option value="Premium (18,20 €/kg)">Premium (18,20 €/kg + dernier km)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="calc-field">
+              <label class="calc-label" for="qNotes">Contenu &amp; précisions (optionnel)</label>
+              <textarea id="qNotes" class="calc-textarea" rows="3" placeholder="Nature des articles, dimensions estimées, urgence..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">Préparer ma demande de devis</button>
+          </form>
+
+          <div id="quoteSummaryBox" class="quote-summary-box" aria-live="polite">
+            <h4>Récapitulatif prêt à être envoyé</h4>
+            <p style="font-size:0.88rem;color:var(--muted);">Copiez ce récapitulatif puis transmettez-le via le formulaire officiel Tally.</p>
+            <pre id="quoteSummaryText"></pre>
+            <div class="quote-actions">
+              <button type="button" id="copyQuoteBtn" class="btn btn-outline btn-sm">Copier le récapitulatif</button>
+              <a href="https://tally.so/r/Qo02Nl" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Ouvrir le formulaire Tally →</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- How it works -->
     <section id="comment-ca-marche">
       <div class="container">
         <div class="section-header center reveal">
           <div class="eyebrow">Processus</div>
           <h2 class="section-title">Comment ça marche ?</h2>
-          <p class="section-lead">Un parcours en trois étapes simples pour préparer et confier votre colis en toute sérénité.</p>
+          <p class="section-lead">Un parcours simple et transparent en trois étapes.</p>
         </div>
         <div class="steps-grid">
-          <article class="step-card reveal"><div class="step-num">1</div><h3>Déclaration du colis</h3><p>Vous remplissez le formulaire en ligne en précisant la destination, le poids estimé et le contenu de votre colis.</p></article>
-          <article class="step-card reveal"><div class="step-num">2</div><h3>Confirmation</h3><p>Mon Colis examine les informations transmises et vous confirme les modalités exactes ainsi que le tarif définitif.</p></article>
-          <article class="step-card reveal"><div class="step-num">3</div><h3>Prise en charge</h3><p>Votre colis est physiquement remis selon les modalités convenues et sa réception est alors officiellement confirmée.</p></article>
+          <article class="step-card reveal"><div class="step-num">1</div><h3>Déclaration &amp; devis</h3><p>Vous remplissez le formulaire en ligne avec votre destination finale et la formule choisie.</p></article>
+          <article class="step-card reveal"><div class="step-num">2</div><h3>Confirmation du total</h3><p>Mon Colis valide le coût exact en 2 parties : aérien (Tana → France) + dernier kilomètre Colissimo + 25 %.</p></article>
+          <article class="step-card reveal"><div class="step-num">3</div><h3>Remise &amp; expédition</h3><p>Votre colis est remis physiquement et sa réception est confirmée avant son départ vers la France et sa réexpédition.</p></article>
         </div>
-        <div class="info-callout reveal"><strong>À noter :</strong> remplir le formulaire de déclaration en ligne ne signifie pas que le colis a déjà été physiquement reçu. La prise en charge débute uniquement après remise effective et confirmation de réception par Mon Colis.</div>
-      </div>
-    </section>
-
-    <section class="dest-section" id="destinations">
-      <div class="container">
-        <div class="section-header center reveal">
-          <div class="eyebrow">Madagascar → Europe</div>
-          <h2 class="section-title">Nos destinations par voie aérienne</h2>
-          <p class="section-lead">Mon Colis assure exclusivement des expéditions au départ de Madagascar vers l'Europe par voie aérienne.</p>
-        </div>
-        <div class="dest-grid">
-          <article class="dest-card paris reveal">
-            <span class="dest-tag">Destination de référence</span>
-            <h3>Antananarivo → Paris</h3>
-            <p>Paris constitue notre destination de référence tarifaire avec une grille claire au kilogramme (Standard 13 €/kg, Confort 16,25 €/kg, Premium 18,20 €/kg).</p>
-            <a href="#calculateur" class="btn btn-outline btn-sm">Simuler un envoi vers Paris</a>
-          </article>
-          <article class="dest-card europe reveal">
-            <span class="dest-tag">Devis personnalisé</span>
-            <h3>Autres destinations en Europe</h3>
-            <p>Vous souhaitez envoyer votre colis vers une autre destination en Europe ? Mon Colis réalise une simulation personnalisée afin de vous proposer un tarif adapté à votre destination.</p>
-            <a href="https://tally.so/forms/Qo02Nl" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Demander un devis</a>
-          </article>
+        <div class="info-callout reveal">
+          <strong>Important :</strong> remplir le formulaire en ligne ne vaut pas dépôt physique du colis. La prise en charge commence uniquement après remise effective et confirmation par Mon Colis.
         </div>
       </div>
     </section>
 
-    <section id="faq">
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
       <div class="container">
         <div class="section-header center reveal">
           <div class="eyebrow">Questions fréquentes</div>
-          <h2 class="section-title">Tout savoir avant d'expédier</h2>
+          <h2 class="section-title">Tout savoir sans ambiguïté</h2>
         </div>
         <div class="faq-list">
           <div class="faq-item active reveal">
-            <button type="button" class="faq-question" aria-expanded="true"><span>Quelles destinations sont desservies ?</span><span class="faq-icon" aria-hidden="true">+</span></button>
-            <div class="faq-answer">Mon Colis assure exclusivement des expéditions par voie aérienne au départ de Madagascar vers l'Europe. Paris constitue la destination de référence tarifaire ; les autres destinations européennes (Allemagne, Belgique, Espagne, Italie, Portugal, Suisse, Royaume-Uni, etc.) sont traitées sur devis personnalisé.</div>
+            <button type="button" class="faq-question" aria-expanded="true"><span>Que couvrent exactement les 13 €/kg (Standard) ?</span><span class="faq-icon" aria-hidden="true">+</span></button>
+            <div class="faq-answer">Ils couvrent <strong>uniquement le transport aérien d'Antananarivo jusqu'à l'arrivée en France</strong>. Ils ne couvrent pas la livraison finale jusqu'au domicile, y compris dans les villes parisiennes.</div>
           </div>
           <div class="faq-item reveal">
-            <button type="button" class="faq-question" aria-expanded="false"><span>Quel est le poids minimum ?</span><span class="faq-icon" aria-hidden="true">+</span></button>
-            <div class="faq-answer">Il est possible d'expédier un colis de moins d'un kilogramme, mais la facturation applique un minimum équivalent à 1 kg : 13 € en Standard, 16,25 € en Confort et 18,20 € en Premium pour Antananarivo → Paris.</div>
+            <button type="button" class="faq-question" aria-expanded="false"><span>Comment est facturé le dernier kilomètre (y compris à Paris) ?</span><span class="faq-icon" aria-hidden="true">+</span></button>
+            <div class="faq-answer">Dès l'arrivée du colis en France, le dernier kilomètre est opéré via <strong>Colissimo de La Poste</strong>. Le coût facturé correspond au tarif officiel Colissimo en vigueur auquel Mon Colis applique une marge de <strong>25 %</strong>.</div>
           </div>
           <div class="faq-item reveal">
-            <button type="button" class="faq-question" aria-expanded="false"><span>Comment est calculé le prix ?</span><span class="faq-icon" aria-hidden="true">+</span></button>
-            <div class="faq-answer">Pour Antananarivo → Paris, le prix est égal au maximum entre le minimum de facturation de la formule choisie et le poids multiplié par le tarif au kilogramme. Pour les autres destinations européennes, le tarif est établi sur devis à partir du tarif du transporteur européen majoré de 25 %.</div>
+            <button type="button" class="faq-question" aria-expanded="false"><span>Quels pays pouvez-vous livrer ?</span><span class="faq-icon" aria-hidden="true">+</span></button>
+            <div class="faq-answer">La couverture est identique à celle de <strong>Colissimo de La Poste</strong>, c'est-à-dire <strong>quasi mondiale</strong>. Tous les colis passent d'abord par la France par avion depuis Madagascar avant d'être acheminés vers leur destination finale.</div>
           </div>
           <div class="faq-item reveal">
-            <button type="button" class="faq-question" aria-expanded="false"><span>La livraison à domicile en Europe est-elle comprise ?</span><span class="faq-icon" aria-hidden="true">+</span></button>
-            <div class="faq-answer">Les tarifs affichés concernent l'expédition de référence Antananarivo → Paris. Les frais de livraison finale ou de réexpédition en Europe ne sont pas inclus automatiquement : ils sont précisés et confirmés lors de l'examen de votre demande.</div>
+            <button type="button" class="faq-question" aria-expanded="false"><span>Les formules Confort et Premium incluent-elles le dernier kilomètre ?</span><span class="faq-icon" aria-hidden="true">+</span></button>
+            <div class="faq-answer">Non. Les formules Standard (13 €/kg), Confort (16,25 €/kg) et Premium (18,20 €/kg) s'appliquent toutes à la partie aérienne <strong>Antananarivo → arrivée en France</strong>. Le dernier kilomètre Colissimo + 25 % s'ajoute dans tous les cas.</div>
           </div>
           <div class="faq-item reveal">
-            <button type="button" class="faq-question" aria-expanded="false"><span>La valeur déclarée correspond-elle à une assurance ?</span><span class="faq-icon" aria-hidden="true">+</span></button>
-            <div class="faq-answer">Non. La valeur déclarée dans le dossier d'expédition ne constitue jamais une assurance automatique ni une garantie d'indemnisation. Toute option de protection ou d'assurance dépend de sa disponibilité, de son acceptation et des conditions contractuelles écrites applicables.</div>
-          </div>
-          <div class="faq-item reveal">
-            <button type="button" class="faq-question" aria-expanded="false"><span>Comment fonctionne la formule Premium ?</span><span class="faq-icon" aria-hidden="true">+</span></button>
-            <div class="faq-answer">La formule Premium applique +40 % au total par rapport au tarif Standard (soit 18,20 €/kg, minimum 18,20 € pour Antananarivo → Paris). Elle inclut les prestations Confort ainsi qu'un emballage renforcé, un scellage à l'aéroport d'Antananarivo et une préparation renforcée du colis avant son départ.</div>
-          </div>
-          <div class="faq-item reveal">
-            <button type="button" class="faq-question" aria-expanded="false"><span>Quand mon colis est-il considéré comme reçu ?</span><span class="faq-icon" aria-hidden="true">+</span></button>
-            <div class="faq-answer">Votre colis est considéré comme reçu uniquement après sa remise physique effective et la confirmation formelle de sa réception par Mon Colis. Le simple remplissage du formulaire en ligne ne vaut pas dépôt.</div>
-          </div>
-          <div class="faq-item reveal">
-            <button type="button" class="faq-question" aria-expanded="false"><span>Quels articles peut-on expédier ?</span><span class="faq-icon" aria-hidden="true">+</span></button>
-            <div class="faq-answer">Les articles autorisés dépendent de la réglementation du transport aérien et des règles douanières applicables entre Madagascar et la destination européenne. Merci de décrire précisément le contenu dans le formulaire pour validation préalable.</div>
+            <button type="button" class="faq-question" aria-expanded="false"><span>La valeur déclarée est-elle une assurance automatique ?</span><span class="faq-icon" aria-hidden="true">+</span></button>
+            <div class="faq-answer">Non. La valeur déclarée dans le dossier ne constitue jamais une assurance automatique ni une garantie d'indemnisation. Toute option de protection dépend de sa disponibilité, de son acceptation et des conditions contractuelles écrites.</div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Final CTA -->
     <section class="final-cta">
       <div class="container reveal">
         <h2>Prêt à faire voyager votre colis ?</h2>
-        <p>Remplissez notre formulaire de déclaration en quelques minutes pour recevoir la confirmation des modalités et du tarif définitif.</p>
-        <a href="https://tally.so/forms/Qo02Nl" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Déclarer mon colis <span aria-hidden="true">→</span></a>
+        <p>Déclarez votre envoi en quelques minutes pour recevoir votre confirmation tarifaire complète (partie aérienne + dernier kilomètre Colissimo + 25 %).</p>
+        <a href="https://tally.so/r/Qo02Nl" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Déclarer mon colis <span aria-hidden="true">→</span></a>
       </div>
     </section>
   </main>
@@ -566,36 +822,36 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <img src="assets/logo-mon-colis.png" alt="Logo Mon Colis" class="footer-logo" />
-          <p class="footer-desc">Service d'expédition de colis par voie aérienne exclusivement au départ de <strong>Madagascar vers l'Europe</strong>. Simplicité, transparence et proximité.</p>
+          <img src="logo.png" alt="Logo Mon Colis" class="footer-logo" />
+          <p class="footer-desc">Expédition aérienne d'Antananarivo jusqu'en France, puis livraison du dernier kilomètre via <strong>Colissimo de La Poste (+25 %)</strong> vers la France et le réseau quasi mondial.</p>
         </div>
         <div>
           <h4 class="footer-title">Navigation</h4>
           <ul class="footer-links">
             <li><a href="#offres">Nos offres</a></li>
-            <li><a href="#calculateur">Calculateur de prix</a></li>
-            <li><a href="#comment-ca-marche">Comment ça marche</a></li>
-            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#calculateur">Calculateur</a></li>
+            <li><a href="#devis">Devis personnalisé</a></li>
+            <li><a href="#comment-ca-marche">Processus</a></li>
             <li><a href="#faq">FAQ</a></li>
           </ul>
         </div>
         <div>
           <h4 class="footer-title">Démarches</h4>
           <ul class="footer-links">
-            <li><a href="https://tally.so/forms/Qo02Nl" target="_blank" rel="noopener noreferrer">Formulaire de déclaration Tally ↗</a></li>
-            <li><span>Madagascar → Europe (voie aérienne)</span></li>
+            <li><a href="https://tally.so/r/Qo02Nl" target="_blank" rel="noopener noreferrer">Formulaire de déclaration Tally ↗</a></li>
+            <li><span>Antananarivo → France → Monde (Colissimo)</span></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <span>© <span id="copyrightYear">2026</span> Mon Colis. Tous droits réservés.</span>
-        <span>Expéditions aériennes Madagascar → Europe</span>
+        <span>Madagascar → France → Réseau quasi mondial Colissimo</span>
       </div>
     </div>
   </footer>
 
   <div class="mobile-sticky-cta">
-    <a href="https://tally.so/forms/Qo02Nl" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Déclarer mon colis</a>
+    <a href="https://tally.so/r/Qo02Nl" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Déclarer mon colis</a>
   </div>
 
   <script>
@@ -603,6 +859,7 @@
       const yearEl = document.getElementById("copyrightYear");
       if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+      // Mobile menu
       const menuToggle = document.getElementById("menuToggle");
       const mobileMenu = document.getElementById("mobileMenu");
       if (menuToggle && mobileMenu) {
@@ -620,64 +877,141 @@
         });
       }
 
+      // 3D Tilt interaction
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!reduceMotion && window.innerWidth > 900) {
+        document.querySelectorAll("[data-tilt]").forEach((card) => {
+          card.addEventListener("mousemove", (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `perspective(1000px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
+          });
+          card.addEventListener("mouseleave", () => {
+            card.style.transform = "";
+          });
+        });
+      }
+
+      // Calculator
       const RATES = {
         standard: { name: "Standard", rate: 13, min: 13 },
         confort: { name: "Confort", rate: 16.25, min: 16.25 },
         premium: { name: "Premium", rate: 18.2, min: 18.2 }
       };
+      const ZONES = {
+        paris: "Villes parisiennes / Île-de-France",
+        france: "France métropolitaine",
+        europe: "Europe (réseau Colissimo)",
+        world: "Reste du monde (quasi mondial Colissimo)"
+      };
 
-      const destEl = document.getElementById("calcDestination");
+      const zoneEl = document.getElementById("calcZone");
       const weightEl = document.getElementById("calcWeight");
-      const weightField = document.getElementById("weightField");
-      const formulaField = document.getElementById("formulaField");
-      const parisResult = document.getElementById("calcParisResult");
-      const customQuote = document.getElementById("calcCustomQuote");
-      const resPrice = document.getElementById("resPrice");
+      const colissimoEl = document.getElementById("calcColissimo");
+      const resZoneLabel = document.getElementById("resZoneLabel");
+      const resTotalPrice = document.getElementById("resTotalPrice");
       const resMeta = document.getElementById("resMeta");
       const resMinBadge = document.getElementById("resMinBadge");
+      const bdAir = document.getElementById("bdAir");
+      const bdLastMile = document.getElementById("bdLastMile");
+      const bdMarginRow = document.getElementById("bdMarginRow");
+      const bdMargin = document.getElementById("bdMargin");
       const presetBtns = document.querySelectorAll(".preset-btn");
       const formulaInputs = document.querySelectorAll('input[name="calcFormula"]');
 
-      function formatEuro(val) { return val.toFixed(2).replace(".", ",") + " €"; }
-      function formatKg(val) { return val.toFixed(val % 1 === 0 ? 0 : 1).replace(".", ",") + " kg"; }
+      function fmt(val) { return val.toFixed(2).replace(".", ",") + " €"; }
+      function fmtKg(val) { return val.toFixed(val % 1 === 0 ? 0 : 1).replace(".", ",") + " kg"; }
 
-      function updateCalculator() {
-        const isParis = destEl.value === "paris";
-        if (!isParis) {
-          weightField.style.opacity = "0.5";
-          formulaField.style.opacity = "0.5";
-          parisResult.style.display = "none";
-          customQuote.style.display = "block";
-          return;
-        }
-        weightField.style.opacity = "1";
-        formulaField.style.opacity = "1";
-        parisResult.style.display = "block";
-        customQuote.style.display = "none";
-
+      function updateCalc() {
         let weight = parseFloat(weightEl.value);
         if (isNaN(weight) || weight <= 0) weight = 0.1;
 
         const checked = document.querySelector('input[name="calcFormula"]:checked');
-        const key = checked ? checked.value : "confort";
-        const cfg = RATES[key];
-        const rawPrice = weight * cfg.rate;
-        const finalPrice = Math.max(cfg.min, rawPrice);
-        const minApplied = rawPrice < cfg.min;
+        const cfg = RATES[checked ? checked.value : "confort"];
+        const rawAir = weight * cfg.rate;
+        const airPrice = Math.max(cfg.min, rawAir);
+        const minApplied = rawAir < cfg.min;
 
-        resPrice.textContent = formatEuro(finalPrice);
-        resMeta.textContent = "Formule " + cfg.name + " · " + formatKg(weight) + " (" + formatEuro(cfg.rate) + "/kg)";
+        const colissimoBase = parseFloat(colissimoEl.value);
+        const hasColissimo = !isNaN(colissimoBase) && colissimoBase > 0;
+
+        resZoneLabel.textContent = ZONES[zoneEl.value] || ZONES.paris;
+        resMeta.textContent = `Formule ${cfg.name} · ${fmtKg(weight)} (${fmt(cfg.rate)}/kg)`;
         resMinBadge.style.display = minApplied ? "inline-block" : "none";
+        bdAir.textContent = fmt(airPrice);
+
+        if (hasColissimo) {
+          const margin = colissimoBase * 0.25;
+          const lastMileTotal = colissimoBase + margin;
+          const grandTotal = airPrice + lastMileTotal;
+          resTotalPrice.innerHTML = `${fmt(grandTotal)} <small>estimé total</small>`;
+          bdLastMile.textContent = fmt(lastMileTotal);
+          bdMarginRow.style.display = "flex";
+          bdMargin.textContent = fmt(margin);
+        } else {
+          resTotalPrice.innerHTML = `${fmt(airPrice)} <small>+ dernier km</small>`;
+          bdLastMile.textContent = "Tarif Colissimo + 25 %";
+          bdMarginRow.style.display = "none";
+        }
 
         presetBtns.forEach((btn) => btn.classList.toggle("active", parseFloat(btn.dataset.weight) === weight));
       }
 
-      destEl.addEventListener("change", updateCalculator);
-      weightEl.addEventListener("input", updateCalculator);
-      formulaInputs.forEach((input) => input.addEventListener("change", updateCalculator));
-      presetBtns.forEach((btn) => btn.addEventListener("click", () => { weightEl.value = btn.dataset.weight; updateCalculator(); }));
-      updateCalculator();
+      zoneEl.addEventListener("change", updateCalc);
+      weightEl.addEventListener("input", updateCalc);
+      colissimoEl.addEventListener("input", updateCalc);
+      formulaInputs.forEach((el) => el.addEventListener("change", updateCalc));
+      presetBtns.forEach((btn) => btn.addEventListener("click", () => { weightEl.value = btn.dataset.weight; updateCalc(); }));
+      updateCalc();
 
+      // Custom Quote Form
+      const quoteForm = document.getElementById("quoteForm");
+      const quoteSummaryBox = document.getElementById("quoteSummaryBox");
+      const quoteSummaryText = document.getElementById("quoteSummaryText");
+      const copyQuoteBtn = document.getElementById("copyQuoteBtn");
+
+      quoteForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("qName").value.trim();
+        const contact = document.getElementById("qContact").value.trim();
+        const country = document.getElementById("qCountry").value.trim();
+        const city = document.getElementById("qCity").value.trim();
+        const weight = document.getElementById("qWeight").value.trim();
+        const formula = document.getElementById("qFormula").value;
+        const notes = document.getElementById("qNotes").value.trim() || "Aucune précision supplémentaire";
+
+        quoteSummaryText.textContent =
+          `DEMANDE DE DEVIS — MON COLIS
+` +
+          `Nom : ${name}
+` +
+          `Contact : ${contact}
+` +
+          `Destination finale : ${city}, ${country}
+` +
+          `Poids estimé : ${weight} kg
+` +
+          `Formule (Tana → France) : ${formula}
+` +
+          `Dernier kilomètre : Tarif Colissimo de La Poste + 25 % de marge Mon Colis
+` +
+          `Précisions : ${notes}`;
+
+        quoteSummaryBox.classList.add("show");
+      });
+
+      copyQuoteBtn.addEventListener("click", () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(quoteSummaryText.textContent).then(() => {
+            const old = copyQuoteBtn.textContent;
+            copyQuoteBtn.textContent = "Copié !";
+            setTimeout(() => { copyQuoteBtn.textContent = old; }, 1800);
+          });
+        }
+      });
+
+      // FAQ Accordion
       const faqItems = document.querySelectorAll(".faq-item");
       faqItems.forEach((item) => {
         const btn = item.querySelector(".faq-question");
@@ -694,8 +1028,9 @@
         });
       });
 
+      // Scroll Reveal
       const reveals = document.querySelectorAll(".reveal");
-      if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      if ("IntersectionObserver" in window && !reduceMotion) {
         const observer = new IntersectionObserver((entries, obs) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
