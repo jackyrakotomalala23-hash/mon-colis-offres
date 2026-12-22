@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mon Colis — Expédition aérienne Antananarivo → France &amp; Réseau Mondial</title>
-  <meta name="description" content="Expédition aérienne d'Antananarivo vers la France (13 €/kg en Standard jusqu'à l'arrivée en France) et estimation automatique du total selon pays et ville de destination." />
+  <meta name="description" content="Expédition aérienne d'Antananarivo vers la France (13 €/kg en Standard jusqu'à l'arrivée en France) et estimation automatique du total selon la destination et le poids." />
   <meta property="og:title" content="Mon Colis — Vos colis voyagent. Votre tranquillité aussi." />
-  <meta property="og:description" content="13 €/kg uniquement pour l'envoi de Tana jusqu'à l'arrivée en France. Simulation automatique du coût total selon le pays et la ville de destination." />
+  <meta property="og:description" content="13 €/kg uniquement pour l'envoi de Tana jusqu'à l'arrivée en France. Simulation automatique du coût total selon la destination et le poids." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="logo.png" />
   <link rel="icon" type="image/png" href="logo.png" />
@@ -131,7 +131,7 @@
     .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 78px; gap: 18px; }
     .brand-link { display: flex; align-items: center; }
     .brand-logo { height: 48px; width: auto; object-fit: contain; }
-    .nav-links { display: flex; align-items: center; gap: 24px; list-style: none; }
+    .nav-links { display: flex; align-items: center; gap: 20px; list-style: none; }
     .nav-links a { font-size: 0.92rem; font-weight: 650; color: var(--ink-soft); transition: color 0.2s ease; }
     .nav-links a:hover { color: var(--red); }
     .nav-cta { display: flex; align-items: center; gap: 10px; }
@@ -312,6 +312,20 @@
     .sim-line span:last-child { font-weight: 750; text-align: right; }
     .sim-note { font-size: 0.8rem; color: rgba(255, 255, 255, 0.72); padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
 
+    .zone-info { font-size: 0.85rem; color: var(--ink-soft); background: var(--bg); border-left: 4px solid var(--kraft); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 10px 14px; margin: -6px 0 20px; }
+    .zones-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .zone-card { background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--kraft); border-radius: var(--radius-md); padding: 22px; box-shadow: var(--shadow-sm); }
+    .zone-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .zone-card p { font-size: 0.9rem; color: var(--muted); }
+    .radio-opt input:focus-visible + label { outline: 3px solid var(--kraft); outline-offset: 2px; }
+    #zones, #simulateur, #devis { scroll-margin-top: 80px; }
+
+    .sim-card > *, .row-2 > *, .hero-grid > *, .quote-grid > * { min-width: 0; }
+    .sim-line span:first-child { min-width: 0; }
+    .sim-line span:last-child { white-space: nowrap; }
+    @media (max-width: 480px) { .sim-result { padding: 24px 16px; } .sim-lines { padding: 12px; font-size: 0.82rem; } }
+    .nav-links a, .footer-links a { text-decoration: none; }
+
     /* Devis & Assistant intelligent */
     .quote-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 44px; align-items: start; }
     .quote-card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 34px 30px; box-shadow: var(--shadow-sm); }
@@ -397,6 +411,7 @@
         <ul class="nav-links">
           <li><a href="#offres">Offres</a></li>
           <li><a href="#simulateur">Simulateur</a></li>
+          <li><a href="#zones">Zones</a></li>
           <li><a href="#devis">Devis &amp; Infos</a></li>
           <li><a href="#processus">Processus</a></li>
           <li><a href="#faq">FAQ</a></li>
@@ -411,6 +426,7 @@
       <ul>
         <li><a href="#offres">Offres</a></li>
         <li><a href="#simulateur">Simulateur</a></li>
+        <li><a href="#zones">Zones</a></li>
         <li><a href="#devis">Devis &amp; Infos</a></li>
         <li><a href="#processus">Processus</a></li>
         <li><a href="#faq">FAQ</a></li>
@@ -430,7 +446,7 @@
           </div>
           <h1 class="hero-title">Vos colis voyagent.<br />Votre <span class="kraft">tranquillité</span> <span class="red">aussi.</span></h1>
           <p class="hero-subtitle">
-            Expédition aérienne depuis Antananarivo avec entrée en France, puis calcul automatique du coût total selon votre pays et votre ville de destination.
+            Expédition aérienne depuis Antananarivo avec entrée en France, puis calcul automatique du coût total selon votre destination et le poids de votre colis.
           </p>
 
           <div class="clarity-card">
@@ -444,7 +460,7 @@
 
           <div class="hero-badges">
             <span><strong>13 €/kg</strong> Tana → France</span>
-            <span><strong>Calcul auto</strong> pays &amp; ville</span>
+            <span><strong>Calcul auto</strong> zone &amp; poids</span>
             <span><strong>Quasi mondial</strong></span>
           </div>
         </div>
@@ -452,7 +468,7 @@
         <div class="tilt-stage reveal">
           <div class="brand-showcase" data-tilt>
             <div class="showcase-head">
-              <span class="showcase-tag">Identité Mon Colis</span>
+              <span class="showcase-tag">Mon Colis</span>
               <span class="showcase-live">Estimation intégrée</span>
             </div>
             <div class="showcase-logo-box">
@@ -467,7 +483,7 @@
               <div class="stat-tile">
                 <small>Total estimé</small>
                 <strong>Auto</strong>
-                <span>Selon pays &amp; ville</span>
+                <span>Selon zone &amp; poids</span>
               </div>
             </div>
           </div>
@@ -481,7 +497,7 @@
         <div class="section-header center reveal">
           <div class="eyebrow"><span class="dots"><i></i><i></i><i></i></span>Nos offres</div>
           <h2 class="section-title">Choisissez votre formule aérienne</h2>
-          <p class="section-lead">Les tarifs affichés couvrent l'envoi <strong>Antananarivo → arrivée en France</strong>. Le simulateur ci-dessous intègre automatiquement le reste du trajet jusqu'à votre ville.</p>
+          <p class="section-lead">Les tarifs affichés couvrent l'envoi <strong>Antananarivo → arrivée en France</strong>. Le simulateur ci-dessous ajoute le reste du trajet jusqu'à votre destination.</p>
         </div>
 
         <div class="offers-grid">
@@ -545,30 +561,31 @@
         <div class="section-header center reveal">
           <div class="eyebrow"><span class="dots"><i></i><i></i><i></i></span>Simulateur intelligent</div>
           <h2 class="section-title">Calculez directement le total à payer</h2>
-          <p class="section-lead">Précisez le <strong>pays</strong>, la <strong>ville</strong> et le <strong>poids</strong> : le site intègre automatiquement la partie aérienne et le dernier kilomètre (y compris pour les villes parisiennes).</p>
+          <p class="section-lead">Choisissez la <strong>destination</strong> et le <strong>poids</strong> : le site additionne la partie aérienne et le dernier kilomètre (y compris pour les villes parisiennes).</p>
         </div>
 
         <div class="sim-card reveal">
           <div>
             <div class="row-2">
               <div class="field">
-                <label for="simCountry">Pays de destination</label>
-                <select id="simCountry" class="select">
-                  <option value="FR" selected>France</option>
-                  <option value="BE">Belgique</option>
-                  <option value="CH">Suisse</option>
-                  <option value="DE">Allemagne</option>
-                  <option value="GB">Royaume-Uni</option>
-                  <option value="CA">Canada</option>
-                  <option value="US">États-Unis</option>
-                  <option value="RE">La Réunion</option>
-                  <option value="INT">Autre pays (réseau quasi mondial)</option>
+                <label for="simCountry">Destination</label>
+                <select id="simCountry" class="select" aria-describedby="simZoneInfo">
                 </select>
               </div>
               <div class="field">
-                <label for="simCity">Ville / Code postal</label>
-                <input type="text" id="simCity" class="input" value="Paris" placeholder="Ex : Paris, Lyon, Bruxelles..." />
+                <label for="simCity">Ville (facultatif)</label>
+                <input type="text" id="simCity" class="input" placeholder="Ex : Paris, Lyon, Bruxelles..." />
               </div>
+            </div>
+
+            <p class="zone-info" id="simZoneInfo" aria-live="polite"></p>
+
+            <div class="field" id="simModeField">
+              <label for="simMode">Livraison en France</label>
+              <select id="simMode" class="select">
+                <option value="FR_DOMICILE" selected>À domicile</option>
+                <option value="FR_RETRAIT">En point de retrait</option>
+              </select>
             </div>
 
             <div class="field">
@@ -595,21 +612,34 @@
 
           <div class="sim-result" aria-live="polite">
             <div class="sim-kicker" id="simDestLabel">France · Paris</div>
-            <div class="sim-total" id="simTotal">54,38 € <small>estimé</small></div>
+            <div class="sim-total" id="simTotal">…</div>
             <div class="sim-meta" id="simMeta">Confort · 2 kg · Arrivée France + dernier km</div>
             <div class="sim-badge" id="simMinBadge">Minimum 1 kg appliqué sur la partie aérienne</div>
 
             <div class="sim-lines">
               <div class="sim-line"><span>Envoi Tana → arrivée en France</span><span id="simAir">32,50 €</span></div>
-              <div class="sim-line"><span>Acheminement final (<span id="simCityLine">Paris</span>)</span><span id="simLastMile">21,88 €</span></div>
+              <div class="sim-line"><span>Acheminement final (<span id="simCityLine">Paris</span>)</span><span id="simLastMile">…</span></div>
             </div>
 
             <p class="sim-note">
               Estimation indicative calculée automatiquement selon la destination. Pour un tarif définitif ou un cas particulier, contactez notre équipe.
             </p>
             <a href="https://tally.so/r/Qo02Nl" target="_blank" rel="noopener noreferrer" class="btn btn-accent" style="width:100%;">Déclarer mon colis →</a>
+            <button type="button" class="btn btn-outline" id="toQuoteBtn" style="width:100%;">Demander un devis</button>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Zones de destination -->
+    <section id="zones">
+      <div class="container">
+        <div class="section-header center reveal">
+          <div class="eyebrow"><span class="dots"><i></i><i></i><i></i></span>Destinations</div>
+          <h2 class="section-title">Dans quelle zone est votre destination ?</h2>
+          <p class="section-lead">La zone et le poids déterminent le prix du dernier kilomètre.</p>
+        </div>
+        <div class="zones-grid" id="zonesGrid"></div>
       </div>
     </section>
 
@@ -681,7 +711,7 @@
           <h2 class="section-title">Comment ça marche ?</h2>
         </div>
         <div class="steps-grid">
-          <article class="step-card reveal"><div class="step-num">1</div><h3>Simulation &amp; déclaration</h3><p>Estimez votre total avec le pays et la ville, puis remplissez le formulaire en ligne.</p></article>
+          <article class="step-card reveal"><div class="step-num">1</div><h3>Simulation &amp; déclaration</h3><p>Estimez votre total avec la destination et le poids, puis remplissez le formulaire en ligne.</p></article>
           <article class="step-card reveal"><div class="step-num">2</div><h3>Confirmation</h3><p>Notre équipe valide votre dossier et le montant final avant expédition.</p></article>
           <article class="step-card reveal"><div class="step-num">3</div><h3>Remise &amp; départ</h3><p>La prise en charge démarre après remise physique et confirmation par Mon Colis.</p></article>
         </div>
@@ -710,6 +740,18 @@
           <div class="faq-item reveal">
             <button type="button" class="faq-q" aria-expanded="false"><span>Quelle est la couverture géographique ?</span><span class="faq-icon">+</span></button>
             <div class="faq-a">Une couverture quasi mondiale, après entrée en France depuis Antananarivo.</div>
+          </div>
+          <div class="faq-item reveal">
+            <button type="button" class="faq-q" aria-expanded="false"><span>Qu'est-ce que l'Outre-mer 1 et 2 ?</span><span class="faq-icon">+</span></button>
+            <div class="faq-a">Outre-mer 1 : Guadeloupe, Martinique, Guyane, La Réunion, Mayotte, Saint-Pierre-et-Miquelon, Saint-Martin et Saint-Barthélemy. Outre-mer 2 : Nouvelle-Calédonie, Polynésie française, Wallis-et-Futuna et Terres australes et antarctiques françaises.</div>
+          </div>
+          <div class="faq-item reveal">
+            <button type="button" class="faq-q" aria-expanded="false"><span>La ville change-t-elle le prix ?</span><span class="faq-icon">+</span></button>
+            <div class="faq-a">Non. L'estimation dépend de la zone, du poids, de la formule et, en France métropolitaine, du mode de livraison.</div>
+          </div>
+          <div class="faq-item reveal">
+            <button type="button" class="faq-q" aria-expanded="false"><span>Que signifie « Sur devis » ?</span><span class="faq-icon">+</span></button>
+            <div class="faq-a">Aucun tarif automatique n'est disponible pour ce poids ou ce mode de livraison. Envoyez une demande de devis pour obtenir le montant.</div>
           </div>
           <div class="faq-item reveal">
             <button type="button" class="faq-q" aria-expanded="false"><span>La valeur déclarée est-elle une assurance automatique ?</span><span class="faq-icon">+</span></button>
@@ -741,6 +783,7 @@
           <ul class="footer-links">
             <li><a href="#offres">Offres</a></li>
             <li><a href="#simulateur">Simulateur</a></li>
+            <li><a href="#zones">Zones</a></li>
             <li><a href="#devis">Devis &amp; Infos</a></li>
             <li><a href="#faq">FAQ</a></li>
           </ul>
@@ -764,6 +807,7 @@
     <a href="https://tally.so/r/Qo02Nl" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Déclarer mon colis</a>
   </div>
 
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script>
     (function () {
       const yearEl = document.getElementById("year");
@@ -806,82 +850,89 @@
         });
       });
 
-      // Configuration API tarifaire (laisser "" pour utiliser le barème par défaut intégré)
-      const RATE_API_CONFIG = {
-        url: "", // Ex. : "https://votre-endpoint-tarifs.example/rates"
-        timeoutMs: 3500
-      };
-
-      // Simulateur intelligent : base aérienne + dernier km (API si renseignée, sinon défaut * 1.25 codé en dur)
+      // Partie aérienne (vos formules)
       const AIR_RATES = {
         standard: { name: "Standard", rate: 13, min: 13 },
         confort: { name: "Confort", rate: 16.25, min: 16.25 },
         premium: { name: "Premium", rate: 18.2, min: 18.2 }
       };
-      const COUNTRY_NAMES = {
-        FR: "France", BE: "Belgique", CH: "Suisse", DE: "Allemagne",
-        GB: "Royaume-Uni", CA: "Canada", US: "États-Unis", RE: "La Réunion", INT: "International"
-      };
-      const DEFAULT_MARGIN_RATE = 1.25;
-      const DEFAULT_ZONE_TIERS = {
-        FR: [
-          { max: 1, base: 8.8 }, { max: 2, base: 10.5 }, { max: 5, base: 15.6 },
-          { max: 10, base: 22.8 }, { max: 30, base: 33.5 }
-        ],
-        EUROPE: [
-          { max: 1, base: 15.5 }, { max: 2, base: 18.2 }, { max: 5, base: 24.5 },
-          { max: 10, base: 36.0 }, { max: 30, base: 56.0 }
-        ],
-        DOM: [
-          { max: 1, base: 12.2 }, { max: 2, base: 16.8 }, { max: 5, base: 28.5 },
-          { max: 10, base: 46.0 }, { max: 30, base: 78.0 }
-        ],
-        WORLD: [
-          { max: 1, base: 24.0 }, { max: 2, base: 32.0 }, { max: 5, base: 52.0 },
-          { max: 10, base: 84.0 }, { max: 30, base: 145.0 }
-        ]
+      // ===== Dernier kilomètre : tarifs.xlsx (grille Colissimo) + marge =====
+      const MARGE = 1.25; // +25 % sur le tarif Colissimo
+      const GRILLE_URL = "tarifs.xlsx";
+      // Pays du simulateur -> colonne de la grille
+      // zone = colonne de la grille ; pays = choix proposés dans le simulateur
+      const ZONES = [
+        { zone: "FR_DOMICILE", nom: "France, Monaco, Andorre", note: "France métropolitaine : domicile ou point de retrait. Monaco et Andorre : domicile.", pays: ["France métropolitaine", "Monaco", "Andorre"] },
+        { zone: "UE", nom: "Union européenne et Suisse", note: "Les 27 pays de l'Union européenne et la Suisse, ainsi que le Liechtenstein, Saint-Marin et le Vatican.", pays: ["Allemagne", "Autriche", "Belgique", "Bulgarie", "Chypre", "Croatie", "Danemark", "Espagne", "Estonie", "Finlande", "Grèce", "Hongrie", "Irlande", "Italie", "Lettonie", "Liechtenstein", "Lituanie", "Luxembourg", "Malte", "Pays-Bas", "Pologne", "Portugal", "Roumanie", "Saint-Marin", "Slovaquie", "Slovénie", "Suède", "Suisse", "Tchéquie", "Vatican"] },
+        { zone: "GB", nom: "Royaume-Uni", note: "Tarif propre au Royaume-Uni.", pays: ["Royaume-Uni"] },
+        { zone: "OM1", nom: "Outre-mer 1", note: "", pays: ["Guadeloupe", "Martinique", "Guyane", "La Réunion", "Mayotte", "Saint-Pierre-et-Miquelon", "Saint-Martin", "Saint-Barthélemy"] },
+        { zone: "OM2", nom: "Outre-mer 2", note: "", pays: ["Nouvelle-Calédonie", "Polynésie française", "Wallis-et-Futuna", "Terres australes et antarctiques françaises"] },
+        { zone: "B", nom: "Zone B", note: "Europe de l'Est (hors UE, Suisse et Russie), Norvège et Maghreb.", pays: ["Albanie", "Algérie", "Biélorussie", "Bosnie-Herzégovine", "Macédoine du Nord", "Maroc", "Moldavie", "Monténégro", "Norvège", "Serbie", "Tunisie", "Ukraine"] },
+        { zone: "C", nom: "Zone C", note: "Toutes les autres destinations (hors UE et Suisse).", pays: ["Canada", "Chine", "États-Unis", "Japon", "Maurice", "Autre destination"] }
+      ];
+      // Reconnaissance des colonnes d'après leur titre dans le fichier Excel
+      const COLONNES = [
+        ["FR_RETRAIT", /point de retrait/i], ["FR_DOMICILE", /domicile/i],
+        ["OM1", /OM\s*1/i], ["OM2", /OM\s*2/i], ["GB", /Royaume-Uni/i],
+        ["UE", /\bUE\b/], ["B", /zone\s*B/i], ["C", /zone\s*C/i]
+      ];
+      let grille = null; // null = chargement, {} = indisponible
+
+      const enKg = (t) => {
+        const m = String(t || "").replace(",", ".").match(/^\s*([\d.]+)\s*(kg|g)\s*$/i);
+        return m ? Number(m[1]) / (m[2].toLowerCase() === "g" ? 1000 : 1) : NaN;
       };
 
-      function getDefaultLastMileBase(country, city, weight) {
-        const c = (country || "FR").toUpperCase();
-        const cityNorm = (city || "").trim().toLowerCase();
-        let group = "WORLD";
-        if (c === "FR") group = "FR";
-        else if (["BE", "CH", "DE", "GB"].includes(c)) group = "EUROPE";
-        else if (c === "RE") group = "DOM";
-
-        const tiers = DEFAULT_ZONE_TIERS[group];
-        let base = tiers[tiers.length - 1].base;
-        for (const t of tiers) {
-          if (weight <= t.max) { base = t.base; break; }
-        }
-        const isParis = c === "FR" && (cityNorm.includes("paris") || /^75|92|93|94/.test(cityNorm));
-        if (isParis) base *= 0.92;
-        return base;
+      // lignes = tableau de la feuille Excel ; résultat : { UE: [{max, prix}, ...], ... }
+      function lireGrille(lignes) {
+        const t = lignes.findIndex((l) => l.some((c) => /^\s*poids/i.test(c || "")));
+        if (t < 0) throw new Error("Ligne de titres « Poids jusqu'à » introuvable");
+        const res = {};
+        let colPoids = -1;
+        Array.from(lignes[t]).forEach((titre, col) => {
+          if (/^\s*poids/i.test(titre || "")) { colPoids = col; return; }
+          const trouve = COLONNES.find(([, motif]) => motif.test(titre || ""));
+          if (!trouve || colPoids < 0) return;
+          res[trouve[0]] = lignes.slice(t + 1)
+            .map((l) => ({ max: enKg(l[colPoids]), prix: typeof l[col] === "number" ? l[col] : NaN }))
+            .filter((x) => x.max > 0)
+            .sort((a, b) => a.max - b.max);
+        });
+        return res;
       }
 
-      async function fetchApiLastMileBase(country, city, weight, signal) {
-        const endpoint = (RATE_API_CONFIG.url || "").trim();
-        if (!endpoint) return null;
-
-        const sep = endpoint.includes("?") ? "&" : "?";
-        const query = `${sep}country=${encodeURIComponent(country)}&city=${encodeURIComponent(city)}&weight=${encodeURIComponent(weight)}`;
-        const res = await fetch(endpoint + query, {
-          method: "GET",
-          headers: { "Accept": "application/json" },
-          signal
-        });
-        if (!res.ok) throw new Error("API tarifaire indisponible");
-
-        const data = await res.json();
-        const raw = Number(
-          data?.basePriceEur ?? data?.priceEur ?? data?.price ?? data?.amount ?? data?.data?.priceEur
-        );
-        if (!Number.isFinite(raw) || raw < 0) throw new Error("Réponse API invalide");
-        return raw;
+      // Renvoie null si aucun tarif (poids hors grille, N/A, fichier absent)
+      function getLastMileBase(zone, weight) {
+        const tranche = ((grille || {})[zone] || []).find((x) => weight <= x.max);
+        return tranche && tranche.prix > 0 ? tranche.prix : null;
       }
 
       const countryEl = document.getElementById("simCountry");
+      const zoneInfo = document.getElementById("simZoneInfo");
+      const zonesGrid = document.getElementById("zonesGrid");
+      ZONES.forEach((z) => {
+        const groupe = document.createElement("optgroup");
+        groupe.label = z.nom;
+        z.pays.forEach((nom) => {
+          const option = new Option(nom, nom);
+          option.dataset.zone = z.zone;
+          groupe.appendChild(option);
+        });
+        countryEl.appendChild(groupe);
+
+        const carte = document.createElement("article");
+        carte.className = "zone-card";
+        const titre = document.createElement("h3");
+        titre.textContent = z.nom;
+        const texte = document.createElement("p");
+        const liste = z.zone === "OM1" || z.zone === "OM2" ? z.pays.join(", ") + ". " : "";
+        texte.textContent = liste + z.note;
+        carte.append(titre, texte);
+        zonesGrid.appendChild(carte);
+      });
+      countryEl.value = "France métropolitaine";
+      const modeEl = document.getElementById("simMode");
+      const modeField = document.getElementById("simModeField");
       const cityEl = document.getElementById("simCity");
       const weightEl = document.getElementById("simWeight");
       const simDestLabel = document.getElementById("simDestLabel");
@@ -894,14 +945,11 @@
       const presets = document.querySelectorAll(".preset");
 
       const fmt = (n) => n.toFixed(2).replace(".", ",") + " €";
-      const fmtKg = (n) => n.toFixed(n % 1 === 0 ? 0 : 1).replace(".", ",") + " kg";
+      const fmtKg = (n) => String(n).replace(".", ",") + " kg";
 
       let simDebounceTimer = null;
-      let simAbortController = null;
-      let simRequestSeq = 0;
 
-      async function updateSim() {
-        const reqId = ++simRequestSeq;
+      function updateSim() {
         let w = parseFloat(weightEl.value);
         if (isNaN(w) || w <= 0) w = 0.1;
         const checked = document.querySelector('input[name="simFormula"]:checked');
@@ -910,36 +958,27 @@
         const air = Math.max(cfg.min, rawAir);
         simMinBadge.style.display = rawAir < cfg.min ? "inline-block" : "none";
 
-        const countryCode = countryEl.value;
-        const countryName = COUNTRY_NAMES[countryCode] || "International";
-        const city = (cityEl.value || "").trim() || "Destination";
+        const choix = countryEl.options[countryEl.selectedIndex];
+        const countryName = choix.value;
+        const info = ZONES.find((z) => z.zone === choix.dataset.zone);
+        const enFrance = countryName === "France métropolitaine";
+        modeField.style.display = enFrance ? "" : "none";
+        const zone = enFrance ? modeEl.value : info.zone;
+        const colonne = (grille || {})[zone] || [];
+        const maxKg = Math.max(0, ...colonne.filter((x) => x.prix > 0).map((x) => x.max));
+        zoneInfo.textContent = `Zone : ${info.nom}.` + (maxKg ? ` Estimation automatique jusqu'à ${fmtKg(maxKg)}.` : "");
+        const city = (cityEl.value || "").trim();
 
-        let baseLastMile = getDefaultLastMileBase(countryCode, city, w);
+        const base = getLastMileBase(zone, w);
+        const lastMile = base === null ? null : base * MARGE;
+        const attente = grille === null ? "…" : "Sur devis";
 
-        if ((RATE_API_CONFIG.url || "").trim()) {
-          if (simAbortController) simAbortController.abort();
-          simAbortController = new AbortController();
-          const timer = setTimeout(() => simAbortController.abort(), RATE_API_CONFIG.timeoutMs);
-          try {
-            const apiBase = await fetchApiLastMileBase(countryCode, city, w, simAbortController.signal);
-            if (typeof apiBase === "number") baseLastMile = apiBase;
-          } catch (_) {
-            // Repli silencieux sur le barème par défaut si l'API est absente ou en erreur
-          } finally {
-            clearTimeout(timer);
-          }
-          if (reqId !== simRequestSeq) return;
-        }
-
-        const lastMile = baseLastMile * DEFAULT_MARGIN_RATE;
-        const total = air + lastMile;
-
-        simDestLabel.textContent = `${countryName} · ${city}`;
-        simTotal.innerHTML = `${fmt(total)} <small>estimé</small>`;
-        simMeta.textContent = `${cfg.name} · ${fmtKg(w)} · Arrivée France + dernier km`;
+        simDestLabel.textContent = city ? `${countryName} · ${city}` : countryName;
+        simTotal.innerHTML = lastMile === null ? attente : `${fmt(air + lastMile)} <small>estimé</small>`;
+        simMeta.textContent = `${cfg.name} · ${fmtKg(w)} · Arrivée France + ${zone === "FR_RETRAIT" ? "point de retrait" : "livraison à domicile"}`;
         simAir.textContent = fmt(air);
-        simCityLine.textContent = city;
-        simLastMile.textContent = fmt(lastMile);
+        simCityLine.textContent = city || countryName;
+        simLastMile.textContent = lastMile === null ? attente : fmt(lastMile);
 
         presets.forEach((p) => p.classList.toggle("active", parseFloat(p.dataset.weight) === w));
       }
@@ -950,11 +989,33 @@
       }
 
       countryEl.addEventListener("change", updateSim);
+      modeEl.addEventListener("change", updateSim);
       cityEl.addEventListener("input", scheduleUpdateSim);
       weightEl.addEventListener("input", scheduleUpdateSim);
       document.querySelectorAll('input[name="simFormula"]').forEach((r) => r.addEventListener("change", updateSim));
       presets.forEach((p) => p.addEventListener("click", () => { weightEl.value = p.dataset.weight; updateSim(); }));
       updateSim();
+
+      fetch(GRILLE_URL, { cache: "no-cache" })
+        .then((r) => { if (!r.ok) throw new Error(GRILLE_URL + " introuvable"); return r.arrayBuffer(); })
+        .then((buf) => {
+          const classeur = XLSX.read(buf, { type: "array" });
+          const feuille = classeur.Sheets[classeur.SheetNames[0]];
+          grille = lireGrille(XLSX.utils.sheet_to_json(feuille, { header: 1, defval: "" }));
+        })
+        .catch((e) => { console.error(e); grille = {}; })
+        .finally(updateSim);
+
+      document.getElementById("toQuoteBtn").addEventListener("click", () => {
+        updateSim();
+        const formule = document.querySelector('input[name="simFormula"]:checked').value;
+        document.getElementById("qDest").value = simDestLabel.textContent.replace(" · ", ", ");
+        document.getElementById("qWeight").value = weightEl.value;
+        const liste = document.getElementById("qFormula");
+        liste.selectedIndex = ["standard", "confort", "premium"].indexOf(formule);
+        document.getElementById("devis").scrollIntoView();
+        document.getElementById("qName").focus({ preventScroll: true });
+      });
 
       // Assistant intelligent
       const REPLIES = {
@@ -986,7 +1047,7 @@
         const weight = document.getElementById("qWeight").value.trim();
         const formula = document.getElementById("qFormula").value;
         const notes = document.getElementById("qNotes").value.trim() || "Aucune";
-        const estimatedTotal = (simTotal.textContent || "").trim();
+        const estimatedTotal = `${simTotal.textContent.trim()} (${simDestLabel.textContent}, ${simMeta.textContent})`;
 
         const bodyText =
           `Bonjour Mon Colis,\n\n` +
@@ -996,7 +1057,7 @@
           `- Destination : ${dest}\n` +
           `- Poids : ${weight} kg\n` +
           `- Formule : ${formula}\n` +
-          `- Estimation affichée : ${estimatedTotal}\n` +
+          `- Estimation du simulateur : ${estimatedTotal}\n` +
           `- Précisions : ${notes}`;
 
         sTxt.textContent = bodyText;
