@@ -688,7 +688,7 @@
         </div>
 
         <div class="quote-card reveal">
-          <h3 style="margin-bottom:16px;font-size:1.3rem;">Demande de devis personnalisé</h3>
+          <h3 id="quoteTitle" style="margin-bottom:16px;font-size:1.3rem;">Demande de devis personnalisé</h3>
           <form id="quoteForm">
             <div class="row-2">
               <div class="field"><label for="qLast">Nom *</label><input type="text" id="qLast" class="input" required maxlength="80" autocomplete="family-name" placeholder="Votre nom" /></div>
@@ -729,8 +729,9 @@
           <div class="thanks" id="thanks" role="status" tabindex="-1" hidden>
             <div class="thanks-icon" aria-hidden="true">🎉</div>
             <h3 id="thanksTitle"></h3>
-            <p>Votre demande de devis est bien arrivée chez nous. Toute l'équipe Mon Colis est ravie de préparer ce voyage avec vous !</p>
-            <p>Nous revenons vers vous très vite au contact indiqué. À très bientôt ! ✈️📦</p>
+            <p>Youpi, votre demande de devis est bien arrivée chez nous ! Toute l'équipe Mon Colis est ravie de préparer ce voyage avec vous.</p>
+            <p id="thanksContact"></p>
+            <p>Passez une excellente journée, et à très bientôt ! ✈️📦</p>
             <button type="button" class="btn btn-outline btn-sm" id="newQuote">Faire une autre demande</button>
           </div>
         </div>
@@ -1102,11 +1103,24 @@
         thanks.hidden = true;
         formError.hidden = true;
         qForm.hidden = false;
+        document.getElementById("quoteTitle").hidden = false;
       }
       document.getElementById("newQuote").addEventListener("click", () => { qForm.reset(); nouvelleDemande(); });
 
+      // Contact accepté : adresse e-mail, ou numéro de téléphone (8 à 15 chiffres)
+      const estEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      const estMobile = (v) => /^\+?[\d\s().-]+$/.test(v) && /^\d{8,15}$/.test(v.replace(/\D/g, ""));
+      const contactEl = document.getElementById("qContact");
+      contactEl.addEventListener("input", () => contactEl.setCustomValidity(""));
+
       qForm.addEventListener("submit", async (e) => {
         e.preventDefault();
+        const contact = val("qContact");
+        if (!estEmail(contact) && !estMobile(contact)) {
+          contactEl.setCustomValidity("Saisissez une adresse e-mail ou un numéro WhatsApp valide.");
+          contactEl.reportValidity();
+          return;
+        }
         updateSim();
         const demande = {
           nom: val("qLast"), prenom: val("qFirst"), contact: val("qContact"),
@@ -1126,7 +1140,11 @@
           const r = await fetch(SHEET_URL, { method: "POST", body: new URLSearchParams(demande), signal: controle.signal });
           const reponse = await r.json();
           if (!reponse.ok) throw new Error(reponse.error || "Refusé");
-          document.getElementById("thanksTitle").textContent = `Merci infiniment, ${demande.prenom} ${demande.nom} !`;
+          document.getElementById("thanksTitle").textContent = `Merci infiniment, ${demande.prenom} !`;
+          document.getElementById("thanksContact").textContent = estEmail(demande.contact)
+            ? `Nous vous recontacterons très bientôt par e-mail à ${demande.contact}.`
+            : `Nous vous recontacterons très bientôt sur WhatsApp au ${demande.contact}.`;
+          document.getElementById("quoteTitle").hidden = true;
           qForm.hidden = true;
           thanks.hidden = false;
           thanks.focus();
