@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mon Colis — Conditions générales, données et produits interdits</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <style>
+    :root {
+      /* Identité Mon Colis : fond moderne clair/ivoire-kraft (pas tout noir) + accents rouge, vert, kraft, encre */
+      --bg: #f6f3ee;
+      --bg-soft: #ede7dc;
+      --surface: #ffffff;
+      --surface-tint: #fcfaf7;
+      --ink: #17181b;
+      --ink-soft: #2c2f36;
+      --muted: #5d626b;
+      --border: rgba(23, 24, 27, 0.11);
+      --border-strong: rgba(23, 24, 27, 0.2);
+
+      --kraft: #c68b59;
+      --kraft-dark: #9f6a3c;
+      --kraft-soft: rgba(198, 139, 89, 0.16);
+      --red: #d92d2d;
+      --red-dark: #b32020;
+      --green: #0f8a52;
+      --green-dark: #0a683d;
+
+      --shadow-sm: 0 8px 24px rgba(23, 24, 27, 0.06);
+      --shadow-md: 0 18px 44px rgba(23, 24, 27, 0.1);
+      --shadow-lg: 0 30px 70px rgba(23, 24, 27, 0.15);
+
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --max-w: 1180px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 86% 6%, rgba(217, 45, 45, 0.08), transparent 36%),
+        radial-gradient(circle at 12% 24%, rgba(15, 138, 82, 0.08), transparent 38%),
+        radial-gradient(circle at 52% 88%, rgba(198, 139, 89, 0.14), transparent 45%),
+        var(--bg);
+    }
+
+    /* Ruban tricolore inspiré de l'identité Mon Colis */
+    .brand-ribbon {
+      height: 5px;
+      background: linear-gradient(90deg, var(--red) 0%, var(--red) 33.3%, #ffffff 33.3%, #ffffff 66.6%, var(--green) 66.6%, var(--green) 100%);
+    }
+
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+    section { padding: 88px 0; position: relative; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .dots { display: inline-flex; gap: 3px; }
+    .dots i { width: 6px; height: 6px; border-radius: 50%; display: block; }
+    .dots i:nth-child(1) { background: var(--red); }
+    .dots i:nth-child(2) { background: var(--kraft); }
+    .dots i:nth-child(3) { background: var(--green); }
+
+    h1, h2, h3 { line-height: 1.14; letter-spacing: -0.025em; color: var(--ink); }
+    .section-title { font-size: clamp(2rem, 3.6vw, 2.85rem); font-weight: 850; margin-bottom: 14px; }
+    .section-lead { font-size: 1.05rem; color: var(--muted); max-width: 720px; }
+    .section-header { margin-bottom: 46px; }
+    .section-header.center { text-align: center; }
+    .section-header.center .section-lead { margin: 0 auto; }
+
+    /* Boutons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-accent { background: var(--red); color: #fff; box-shadow: 0 10px 24px rgba(217, 45, 45, 0.25); }
+    .btn-accent:hover { background: var(--red-dark); transform: translateY(-2px); }
+    .btn-kraft { background: var(--kraft); color: #fff; box-shadow: 0 10px 22px rgba(159, 106, 60, 0.24); }
+    .btn-kraft:hover { background: var(--kraft-dark); transform: translateY(-2px); }
+    .btn-outline { background: var(--surface); color: var(--ink); border-color: var(--border-strong); }
+    .btn-outline:hover { border-color: var(--ink); transform: translateY(-2px); }
+    .btn-sm { padding: 10px 18px; font-size: 0.88rem; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(246, 243, 238, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 78px; gap: 18px; }
+    .brand-link { display: flex; align-items: center; }
+    .brand-logo { height: 48px; width: auto; object-fit: contain; }
+    .nav-links { display: flex; align-items: center; gap: 20px; list-style: none; }
+    .nav-links a { font-size: 0.92rem; font-weight: 650; color: var(--ink-soft); transition: color 0.2s ease; }
+    .nav-links a:hover { color: var(--red); }
+    .nav-cta { display: flex; align-items: center; gap: 10px; }
+    .menu-toggle { display: none; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 10px; padding: 8px 11px; cursor: pointer; color: var(--ink); }
+    .mobile-menu { display: none; background: var(--surface); border-bottom: 1px solid var(--border); padding: 18px 24px 24px; }
+    .mobile-menu.open { display: block; }
+    .mobile-menu ul { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; }
+    .mobile-menu a { font-weight: 650; }
+
+    /* Hero */
+    .hero { padding: 66px 0 76px; }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 48px; align-items: center; }
+    .hero-title { font-size: clamp(2.35rem, 4.7vw, 3.8rem); font-weight: 850; margin-bottom: 18px; }
+    .hero-title .kraft { color: var(--kraft-dark); }
+    .hero-title .red { color: var(--red); }
+    .hero-subtitle { font-size: 1.08rem; color: var(--muted); max-width: 560px; margin-bottom: 22px; }
+
+    .clarity-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-left: 5px solid var(--red);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow-sm);
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+    .clarity-card strong { color: var(--ink); }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 18px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 0.89rem; color: var(--muted); }
+    .hero-badges strong { color: var(--ink); }
+
+    /* 3D Brand Showcase Card */
+    .tilt-stage { perspective: 1200px; }
+    .brand-showcase {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out, box-shadow 0.25s ease;
+      will-change: transform;
+      position: relative;
+      overflow: hidden;
+    }
+    .brand-showcase::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 5px;
+      background: linear-gradient(90deg, var(--red) 0%, var(--kraft) 50%, var(--green) 100%);
+    }
+    .showcase-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; transform: translateZ(20px); }
+    .showcase-tag { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: var(--kraft-dark); }
+    .showcase-live { font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(15, 138, 82, 0.12); color: var(--green-dark); }
+    .showcase-logo-box {
+      background: var(--surface-tint);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 28px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      transform: translateZ(34px);
+    }
+    .showcase-logo-box img { max-height: 116px; width: auto; }
+    .showcase-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; transform: translateZ(24px); }
+    .stat-tile { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; }
+    .stat-tile small { display: block; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .stat-tile strong { display: block; font-size: 1.08rem; color: var(--ink); margin-top: 3px; }
+    .stat-tile span { display: block; font-size: 0.8rem; color: var(--muted); }
+
+    /* Offres mises en avant */
+    .offers-section { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .offers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-bottom: 44px; }
+    .offer-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .offer-card:hover { box-shadow: var(--shadow-md); border-color: var(--border-strong); }
+    .offer-card.featured {
+      background: linear-gradient(180deg, #fffdf9 0%, #f7efe2 100%);
+      border-color: var(--kraft);
+      box-shadow: var(--shadow-lg);
+    }
+    .offer-badge {
+      position: absolute;
+      top: -13px; left: 24px;
+      background: var(--red);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+    .offer-name { font-size: 1.45rem; font-weight: 850; margin-bottom: 8px; }
+    .offer-desc { font-size: 0.93rem; color: var(--muted); margin-bottom: 20px; min-height: 44px; }
+    .offer-price-wrap { padding: 18px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+    .offer-price { font-size: 2.35rem; font-weight: 850; letter-spacing: -0.03em; line-height: 1.05; }
+    .offer-price span { font-size: 0.95rem; color: var(--muted); font-weight: 600; }
+    .offer-sub { font-size: 0.83rem; font-weight: 700; color: var(--kraft-dark); margin-top: 8px; }
+    .offer-min { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    .offer-features { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px; flex-grow: 1; }
+    .offer-features li { display: flex; gap: 10px; font-size: 0.92rem; color: var(--ink-soft); }
+    .check { width: 20px; height: 20px; border-radius: 50%; background: rgba(15, 138, 82, 0.14); color: var(--green-dark); display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 900; flex-shrink: 0; margin-top: 2px; }
+    .offer-note { font-size: 0.8rem; color: var(--muted); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; margin-bottom: 20px; }
+    .offer-card .btn { width: 100%; }
+
+    /* Simulateur intelligent Pays + Ville */
+    .sim-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 40px;
+      box-shadow: var(--shadow-md);
+    }
+    .field { margin-bottom: 20px; }
+    .field label, .field-label { display: block; font-size: 0.88rem; font-weight: 750; color: var(--ink); margin-bottom: 8px; }
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-weight: 600;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--ink); background: var(--surface); box-shadow: 0 0 0 3px rgba(198, 139, 89, 0.22); }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .preset { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink-soft); font-size: 0.83rem; font-weight: 700; cursor: pointer; }
+    .preset.active, .preset:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .radio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .radio-opt input { position: absolute; opacity: 0; pointer-events: none; }
+    .radio-opt label {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 13px 8px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-strong);
+      background: var(--bg); cursor: pointer; font-weight: 750; font-size: 0.9rem;
+    }
+    .radio-opt label span { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+    .radio-opt input:checked + label { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .radio-opt input:checked + label span { color: rgba(255, 255, 255, 0.78); }
+
+    .sim-result {
+      background: linear-gradient(165deg, #1b1e24 0%, #111317 100%);
+      color: #fff;
+      border-radius: var(--radius-md);
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-lg);
+    }
+    .sim-kicker { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: #f1c69c; font-weight: 800; }
+    .sim-total { font-size: clamp(2.2rem, 3.8vw, 3rem); font-weight: 850; letter-spacing: -0.03em; line-height: 1.05; }
+    .sim-total small { font-size: 0.95rem; font-weight: 600; color: rgba(255, 255, 255, 0.72); }
+    .sim-meta { font-size: 0.92rem; color: rgba(255, 255, 255, 0.84); }
+    .sim-badge { display: none; align-self: flex-start; font-size: 0.75rem; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: rgba(217, 45, 45, 0.25); color: #fecaca; }
+    .sim-lines { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: var(--radius-sm); padding: 14px 16px; display: flex; flex-direction: column; gap: 9px; font-size: 0.89rem; }
+    .sim-line { display: flex; justify-content: space-between; gap: 12px; }
+    .sim-line span:first-child { color: rgba(255, 255, 255, 0.75); }
+    .sim-line span:last-child { font-weight: 750; text-align: right; }
+    .sim-note { font-size: 0.8rem; color: rgba(255, 255, 255, 0.72); padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+
+    .zone-info { font-size: 0.85rem; color: var(--ink-soft); background: var(--bg); border-left: 4px solid var(--kraft); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 10px 14px; margin: -6px 0 20px; }
+    .zones-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .zone-card { background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--kraft); border-radius: var(--radius-md); padding: 22px; box-shadow: var(--shadow-sm); }
+    .zone-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .zone-card p { font-size: 0.9rem; color: var(--muted); }
+    .radio-opt input:focus-visible + label { outline: 3px solid var(--kraft); outline-offset: 2px; }
+    #zones, #simulateur, #devis { scroll-margin-top: 80px; }
+
+    .sim-card > *, .row-2 > *, .hero-grid > *, .quote-grid > * { min-width: 0; }
+    .sim-line span:first-child { min-width: 0; }
+    .sim-line span:last-child { white-space: nowrap; }
+    @media (max-width: 480px) { .sim-result { padding: 24px 16px; } .sim-lines { padding: 12px; font-size: 0.82rem; } }
+    .nav-links a, .footer-links a { text-decoration: none; }
+
+    .hint { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 6px; }
+    .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 0.86rem; margin-bottom: 12px; }
+    .consent input { margin-top: 5px; flex-shrink: 0; }
+    .consent a, .form-error a, .faq-a a { text-decoration: underline; color: inherit; }
+    .hp { position: absolute; left: -9999px; }
+    .form-error { margin-top: 16px; padding: 14px 16px; border: 1.5px solid var(--red); border-radius: var(--radius-sm); font-size: 0.9rem; }
+    .thanks { text-align: center; padding: 24px 6px; }
+    .thanks-icon { font-size: 3rem; }
+    .thanks h3 { font-size: 1.5rem; margin: 8px 0 14px; overflow-wrap: anywhere; }
+    .thanks p { color: var(--muted); margin-bottom: 14px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 1160px) { .nav-links { gap: 14px; } }
+    @media (min-width: 769px) and (max-width: 1024px) { .nav-links, .nav-cta .btn { display: none; } .menu-toggle { display: inline-flex; } }
+
+    /* Devis & Assistant intelligent */
+    .quote-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 44px; align-items: start; }
+    .quote-card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 34px 30px; box-shadow: var(--shadow-sm); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .assistant-box { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-md); padding: 22px; margin-top: 18px; box-shadow: var(--shadow-sm); }
+    .assistant-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .chip { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg); font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+    .chip.active, .chip:hover { background: var(--kraft); color: #fff; border-color: var(--kraft); }
+    .assistant-reply { background: var(--bg); border-left: 4px solid var(--green); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 14px 16px; font-size: 0.92rem; color: var(--ink-soft); }
+
+    .summary-box { display: none; margin-top: 20px; background: var(--bg); border: 1.5px solid var(--green); border-radius: var(--radius-sm); padding: 18px; }
+    .summary-box.show { display: block; }
+    .summary-box pre { white-space: pre-wrap; font-family: var(--font-sans); font-size: 0.88rem; color: var(--ink-soft); background: var(--surface); padding: 12px; border-radius: 8px; margin: 10px 0 14px; border: 1px solid var(--border); }
+    .summary-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Process & FAQ */
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 22px; }
+    .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 28px 24px; box-shadow: var(--shadow-sm); transition: transform 0.22s ease; }
+    .step-card:hover { transform: translateY(-4px); }
+    .step-num { width: 42px; height: 42px; border-radius: 50%; background: var(--kraft-soft); color: var(--kraft-dark); border: 1px solid rgba(198, 139, 89, 0.45); display: inline-flex; align-items: center; justify-content: center; font-weight: 850; margin-bottom: 16px; }
+    .callout { background: var(--surface); border-left: 4px solid var(--green); border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 18px 22px; font-size: 0.94rem; color: var(--ink-soft); }
+
+    .faq-list { max-width: 840px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+    .faq-q { width: 100%; padding: 20px 24px; background: transparent; border: none; color: var(--ink); font-weight: 750; font-size: 1rem; text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 16px; cursor: pointer; }
+    .faq-icon { width: 28px; height: 28px; border-radius: 50%; background: var(--bg); display: inline-flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0; transition: transform 0.22s ease; }
+    .faq-item.active .faq-icon { transform: rotate(45deg); background: var(--red); color: #fff; }
+    .faq-a { display: none; padding: 0 24px 20px; color: var(--muted); font-size: 0.95rem; }
+    .faq-item.active .faq-a { display: block; }
+
+    /* Final CTA & Footer */
+    .final-cta { text-align: center; background: var(--bg-soft); border-top: 1px solid var(--border); }
+    .final-cta h2 { font-size: clamp(2rem, 3.8vw, 2.9rem); margin-bottom: 14px; }
+    .final-cta p { color: var(--muted); max-width: 560px; margin: 0 auto 28px; }
+
+    .site-footer { background: var(--surface); border-top: 1px solid var(--border); padding: 48px 0 30px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 36px; margin-bottom: 32px; }
+    .footer-logo { height: 50px; width: auto; margin-bottom: 12px; }
+    .footer-desc { color: var(--muted); font-size: 0.92rem; max-width: 360px; }
+    .footer-title { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.09em; color: var(--ink); margin-bottom: 14px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.92rem; color: var(--muted); }
+    .footer-links a:hover { color: var(--red); }
+    .footer-bottom { padding-top: 20px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.85rem; color: var(--muted); }
+
+    .mobile-sticky-cta { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 90; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--border); padding: 12px 18px; }
+    .mobile-sticky-cta .btn { width: 100%; }
+
+    /* Animations interactives au défilement */
+    .reveal { opacity: 0; transform: translateY(22px) scale(0.985); transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0) scale(1); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .brand-showcase, .offer-card { transform: none !important; }
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid, .sim-card, .quote-grid { grid-template-columns: 1fr; }
+      .offers-grid, .steps-grid { grid-template-columns: 1fr; max-width: 560px; margin-left: auto; margin-right: auto; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta .btn { display: none; }
+      .menu-toggle { display: inline-flex; }
+      section { padding: 64px 0; }
+      .sim-card, .quote-card { padding: 24px 20px; }
+      .radio-grid, .row-2, .showcase-stats { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      body { padding-bottom: 72px; }
+      .mobile-sticky-cta { display: block; }
+    }
+    .legal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 28px 24px; margin-bottom: 24px; scroll-margin-top: 96px; }
+    .legal h2 { margin-bottom: 12px; font-size: 1.6rem; }
+    .legal h3 { margin: 22px 0 8px; font-size: 1.05rem; }
+    .legal ul { padding-left: 20px; }
+    .legal li { margin-bottom: 6px; }
+    .legal a { text-decoration: underline; }
+    #interdits { border-top: 5px solid var(--red); }
+    body { padding-bottom: 0 !important; }
+  </style>
+</head>
+<body>
+  <div class="brand-ribbon" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-link" aria-label="Accueil Mon Colis"><img src="logo.png" alt="Logo Mon Colis" class="brand-logo" /></a>
+      <a href="index.html" class="btn btn-outline btn-sm">← Retour au site</a>
+    </div>
+  </header>
+  <main class="container" style="max-width:860px; padding-top:40px; padding-bottom:40px;">
+    <h1 class="section-title">Informations légales</h1>
+    <p style="margin-bottom:20px;">Dernière mise à jour : 22 décembre 2026</p>
+    <p style="margin-bottom:28px;"><a href="#conditions">Conditions générales</a> · <a href="#donnees">Données personnelles</a> · <a href="#interdits">Produits interdits</a></p>
+      <article class="legal" id="conditions">
+        <h2>Conditions générales</h2>
+        <h3>1. Service</h3>
+        <ul>
+          <li>Mon Colis propose l'expédition aérienne de colis d'Antananarivo vers la France, puis leur acheminement vers la destination finale.</li>
+        </ul>
+        <h3>2. Devis et estimation</h3>
+        <ul>
+          <li>Les montants du simulateur sont des estimations indicatives. Le montant final est confirmé par notre équipe avant expédition.</li>
+          <li>Envoyer un formulaire ne vaut ni dépôt du colis ni engagement d'expédition. La prise en charge démarre après remise physique et confirmation par Mon Colis.</li>
+        </ul>
+        <h3>3. Tarifs</h3>
+        <ul>
+          <li>Tana → France : 13,00 € (Standard), 16,25 € (Confort) ou 18,20 € (Premium) par kg, avec un minimum d'un kilo.</li>
+          <li>Dernier kilomètre : selon la zone, le poids et le mode de livraison.</li>
+          <li>Électronique et informatique (ordinateur, écran, téléphone, montre, etc.) : supplément de 5 € par unité sur chacun des deux trajets.</li>
+          <li>Pièces : supplément de 4 € par unité sur chacun des deux trajets.</li>
+        </ul>
+        <h3>4. Vos engagements</h3>
+        <ul>
+          <li>Déclarer le contenu, la quantité, le poids et la valeur de façon exacte et complète.</li>
+          <li>Fournir des coordonnées et une adresse de destination correctes.</li>
+          <li>Ne remettre aucun produit interdit. Le contenu peut être vérifié, et un colis non conforme peut être refusé.</li>
+          <li>Les droits, taxes et formalités de douane peuvent s'appliquer selon la destination et le contenu.</li>
+        </ul>
+        <h3>5. Valeur déclarée</h3>
+        <ul>
+          <li>La valeur déclarée n'est ni une assurance automatique ni une garantie d'indemnisation. Toute protection dépend de conditions écrites.</li>
+        </ul>
+      </article>
+      <article class="legal" id="donnees">
+        <h2>Politique d'utilisation des données</h2>
+        <h3>Responsable du traitement</h3>
+        <ul>
+          <li>Mon Colis, Antananarivo (Madagascar). Contact : <a href="mailto:jacky.rakotomalala23@gmail.com">jacky.rakotomalala23@gmail.com</a>.</li>
+        </ul>
+        <h3>Données collectées</h3>
+        <ul>
+          <li>Nom, prénom, e-mail ou numéro WhatsApp, destination, poids, nombre d'articles, formule, estimation et précisions que vous saisissez.</li>
+        </ul>
+        <h3>Utilisation</h3>
+        <ul>
+          <li>Préparer votre devis, vous recontacter et organiser votre envoi, sur la base de votre consentement et de votre demande.</li>
+          <li>Vos données ne sont ni vendues ni utilisées à des fins publicitaires.</li>
+        </ul>
+        <h3>Destinataires et hébergement</h3>
+        <ul>
+          <li>L'équipe Mon Colis et, si nécessaire à l'envoi, les transporteurs et les autorités douanières.</li>
+          <li>Des prestataires techniques : Google (enregistrement des demandes), GitHub (hébergement du site), Tally (formulaire de déclaration) et SheetJS (bibliothèque chargée par le simulateur). Ils peuvent traiter des données hors de Madagascar.</li>
+        </ul>
+        <h3>Durée de conservation</h3>
+        <ul>
+          <li>Les demandes restées sans suite sont supprimées au bout de 12 mois. Les dossiers d'envoi sont conservés le temps nécessaire aux obligations applicables.</li>
+        </ul>
+        <h3>Vos droits</h3>
+        <ul>
+          <li>Vous pouvez demander l'accès, la rectification ou la suppression de vos données, vous opposer à leur utilisation ou retirer votre consentement, en écrivant à l'adresse ci-dessus.</li>
+          <li>Ces droits s'exercent notamment au titre de la loi malgache n° 2014-038 et, le cas échéant, du règlement européen (RGPD). Vous pouvez saisir l'autorité compétente, à Madagascar la CMIL.</li>
+        </ul>
+      </article>
+      <article class="legal" id="interdits">
+        <h2>Produits interdits</h2>
+        <p>Liste non exhaustive. En cas de doute, demandez-nous <strong>avant</strong> de préparer votre colis.</p>
+        <h3>Strictement interdits</h3>
+        <ul>
+          <li>Armes à feu, munitions, répliques d'armes, armes blanches et pièces d'armes.</li>
+          <li>Explosifs, feux d'artifice, pétards.</li>
+          <li>Drogues et stupéfiants.</li>
+          <li>Médicaments sans ordonnance médicale.</li>
+          <li>Matières inflammables, gaz, aérosols, carburants, briquets, allumettes, produits corrosifs, toxiques, radioactifs ou infectieux.</li>
+          <li>Batteries et piles au lithium envoyées seules, y compris les batteries externes, et batteries endommagées.</li>
+          <li>Contrefaçons.</li>
+          <li>Viande, lait et produits qui en contiennent.</li>
+          <li>Animaux vivants, espèces protégées et produits qui en sont issus (ivoire, écaille, certaines peaux, bois ou plantes).</li>
+          <li>Argent liquide et titres au porteur.</li>
+        </ul>
+        <h3>Sur accord préalable uniquement</h3>
+        <ul>
+          <li>Médicaments avec ordonnance (joindre une copie).</li>
+          <li>Appareils contenant une batterie au lithium (téléphone, ordinateur, montre), selon les règles de transport aérien. Jamais avec des liquides, gels ou aérosols dans le même colis.</li>
+          <li>Parfums, cosmétiques et liquides.</li>
+          <li>Produits alimentaires, végétaux, pierres et métaux précieux, objets culturels.</li>
+        </ul>
+      </article>
+  </main>
+</body>
+</html>

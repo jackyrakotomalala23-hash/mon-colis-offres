@@ -326,6 +326,20 @@
     @media (max-width: 480px) { .sim-result { padding: 24px 16px; } .sim-lines { padding: 12px; font-size: 0.82rem; } }
     .nav-links a, .footer-links a { text-decoration: none; }
 
+    .hint { display: block; font-size: 0.76rem; color: var(--muted); margin-top: 6px; }
+    .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 0.86rem; margin-bottom: 12px; }
+    .consent input { margin-top: 5px; flex-shrink: 0; }
+    .consent a, .form-error a, .faq-a a { text-decoration: underline; color: inherit; }
+    .hp { position: absolute; left: -9999px; }
+    .form-error { margin-top: 16px; padding: 14px 16px; border: 1.5px solid var(--red); border-radius: var(--radius-sm); font-size: 0.9rem; }
+    .thanks { text-align: center; padding: 24px 6px; }
+    .thanks-icon { font-size: 3rem; }
+    .thanks h3 { font-size: 1.5rem; margin: 8px 0 14px; overflow-wrap: anywhere; }
+    .thanks p { color: var(--muted); margin-bottom: 14px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 1160px) { .nav-links { gap: 14px; } }
+    @media (min-width: 769px) and (max-width: 1024px) { .nav-links, .nav-cta .btn { display: none; } .menu-toggle { display: inline-flex; } }
+
     /* Devis & Assistant intelligent */
     .quote-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 44px; align-items: start; }
     .quote-card { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 34px 30px; box-shadow: var(--shadow-sm); }
@@ -415,6 +429,7 @@
           <li><a href="#devis">Devis &amp; Infos</a></li>
           <li><a href="#processus">Processus</a></li>
           <li><a href="#faq">FAQ</a></li>
+          <li><a href="conditions.html">Conditions</a></li>
         </ul>
       </nav>
       <div class="nav-cta">
@@ -430,6 +445,7 @@
         <li><a href="#devis">Devis &amp; Infos</a></li>
         <li><a href="#processus">Processus</a></li>
         <li><a href="#faq">FAQ</a></li>
+        <li><a href="conditions.html">Conditions</a></li>
       </ul>
       <a href="https://tally.so/r/Qo02Nl" target="_blank" rel="noopener noreferrer" class="btn btn-accent" style="width:100%;">Déclarer mon colis</a>
     </div>
@@ -498,6 +514,7 @@
           <div class="eyebrow"><span class="dots"><i></i><i></i><i></i></span>Nos offres</div>
           <h2 class="section-title">Choisissez votre formule aérienne</h2>
           <p class="section-lead">Les tarifs affichés couvrent l'envoi <strong>Antananarivo → arrivée en France</strong>. Le simulateur ci-dessous ajoute le reste du trajet jusqu'à votre destination.</p>
+          <p class="section-lead" style="margin-top:12px;">Tarifs pour les articles <strong>hors électronique, informatique et pièces</strong>. Électronique et informatique : <strong>+5 € par unité</strong> sur Tana → France et <strong>+5 € par unité</strong> sur le dernier km. Pièces : <strong>+4 € par unité</strong> sur chacun des deux trajets.</p>
         </div>
 
         <div class="offers-grid">
@@ -600,6 +617,11 @@
               </div>
             </div>
 
+            <div class="row-2">
+              <div class="field"><label for="simElec">Électronique / informatique (unités)</label><input type="number" id="simElec" class="input" min="0" step="1" value="0" inputmode="numeric" /><small class="hint">Ordinateur, écran, téléphone, montre… +5 € par unité et par trajet</small></div>
+              <div class="field"><label for="simPieces">Pièces (unités)</label><input type="number" id="simPieces" class="input" min="0" step="1" value="0" inputmode="numeric" /><small class="hint">Pièces détachées… +4 € par unité et par trajet</small></div>
+            </div>
+
             <div class="field">
               <span class="field-label">Formule choisie</span>
               <div class="radio-grid">
@@ -669,12 +691,19 @@
           <h3 style="margin-bottom:16px;font-size:1.3rem;">Demande de devis personnalisé</h3>
           <form id="quoteForm">
             <div class="row-2">
-              <div class="field"><label for="qName">Nom complet *</label><input type="text" id="qName" class="input" required placeholder="Votre nom" /></div>
-              <div class="field"><label for="qContact">Email ou WhatsApp *</label><input type="text" id="qContact" class="input" required placeholder="+261... / email" /></div>
+              <div class="field"><label for="qLast">Nom *</label><input type="text" id="qLast" class="input" required maxlength="80" autocomplete="family-name" placeholder="Votre nom" /></div>
+              <div class="field"><label for="qFirst">Prénom *</label><input type="text" id="qFirst" class="input" required maxlength="80" autocomplete="given-name" placeholder="Votre prénom" /></div>
+            </div>
+            <div class="row-2">
+              <div class="field"><label for="qContact">Email ou WhatsApp *</label><input type="text" id="qContact" class="input" required maxlength="120" placeholder="+261... / email" /></div>
             </div>
             <div class="row-2">
               <div class="field"><label for="qDest">Pays &amp; Ville finale *</label><input type="text" id="qDest" class="input" required placeholder="Ex : France, Paris" /></div>
               <div class="field"><label for="qWeight">Poids (kg) *</label><input type="number" id="qWeight" class="input" min="0.1" step="0.1" value="2" required /></div>
+            </div>
+            <div class="row-2">
+              <div class="field"><label for="qElec">Électronique / informatique (unités)</label><input type="number" id="qElec" class="input" min="0" step="1" value="0" inputmode="numeric" /><small class="hint">Ordinateur, écran, téléphone, montre… +5 € par unité et par trajet</small></div>
+              <div class="field"><label for="qPieces">Pièces (unités)</label><input type="number" id="qPieces" class="input" min="0" step="1" value="0" inputmode="numeric" /><small class="hint">Pièces détachées… +4 € par unité et par trajet</small></div>
             </div>
             <div class="field">
               <label for="qFormula">Formule souhaitée</label>
@@ -686,18 +715,23 @@
             </div>
             <div class="field">
               <label for="qNotes">Précisions (optionnel)</label>
-              <textarea id="qNotes" class="textarea" rows="3" placeholder="Nature des articles, dimensions, urgence..."></textarea>
+              <textarea id="qNotes" class="textarea" rows="3" maxlength="1000" placeholder="Nature des articles, dimensions, urgence..."></textarea>
             </div>
-            <button type="submit" class="btn btn-kraft" style="width:100%;">Préparer ma demande de devis</button>
+            <input type="text" id="qWebsite" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <label class="consent"><input type="checkbox" id="qConsent" required /><span>J'ai lu et j'accepte les <a href="conditions.html#conditions" target="_blank">conditions générales</a> et la <a href="conditions.html#donnees" target="_blank">politique de données</a>.</span></label>
+            <label class="consent"><input type="checkbox" id="qSafe" required /><span>Je certifie que mon colis ne contient aucun <a href="conditions.html#interdits" target="_blank">produit interdit</a>.</span></label>
+            <button type="submit" id="qSubmit" class="btn btn-kraft" style="width:100%;">Envoyer ma demande de devis</button>
           </form>
 
-          <div class="summary-box" id="summaryBox" aria-live="polite">
-            <strong>Récapitulatif prêt à envoyer</strong>
-            <pre id="summaryText"></pre>
-            <div class="summary-actions">
-              <button type="button" id="copyBtn" class="btn btn-outline btn-sm">Copier</button>
-              <a href="https://tally.so/r/Qo02Nl" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Ouvrir le formulaire Tally →</a>
-            </div>
+          <div class="form-error" id="formError" role="alert" hidden>
+            L'envoi n'a pas abouti. Réessayez, ou <a id="mailFallback" href="mailto:jacky.rakotomalala23@gmail.com">envoyez votre demande par e-mail</a>.
+          </div>
+          <div class="thanks" id="thanks" role="status" tabindex="-1" hidden>
+            <div class="thanks-icon" aria-hidden="true">🎉</div>
+            <h3 id="thanksTitle"></h3>
+            <p>Votre demande de devis est bien arrivée chez nous. Toute l'équipe Mon Colis est ravie de préparer ce voyage avec vous !</p>
+            <p>Nous revenons vers vous très vite au contact indiqué. À très bientôt ! ✈️📦</p>
+            <button type="button" class="btn btn-outline btn-sm" id="newQuote">Faire une autre demande</button>
           </div>
         </div>
       </div>
@@ -746,6 +780,14 @@
             <div class="faq-a">Outre-mer 1 : Guadeloupe, Martinique, Guyane, La Réunion, Mayotte, Saint-Pierre-et-Miquelon, Saint-Martin et Saint-Barthélemy. Outre-mer 2 : Nouvelle-Calédonie, Polynésie française, Wallis-et-Futuna et Terres australes et antarctiques françaises.</div>
           </div>
           <div class="faq-item reveal">
+            <button type="button" class="faq-q" aria-expanded="false"><span>Et pour l'électronique ou les pièces ?</span><span class="faq-icon">+</span></button>
+            <div class="faq-a">Au prix selon le poids s'ajoutent, par unité : 5 € sur chacun des deux trajets pour l'électronique et l'informatique, 4 € sur chacun des deux trajets pour les pièces.</div>
+          </div>
+          <div class="faq-item reveal">
+            <button type="button" class="faq-q" aria-expanded="false"><span>Qu'est-ce qui est interdit ?</span><span class="faq-icon">+</span></button>
+            <div class="faq-a">Armes, explosifs, drogues, médicaments sans ordonnance et d'autres articles. <a href="conditions.html#interdits">Voir la liste des produits interdits</a>.</div>
+          </div>
+          <div class="faq-item reveal">
             <button type="button" class="faq-q" aria-expanded="false"><span>La ville change-t-elle le prix ?</span><span class="faq-icon">+</span></button>
             <div class="faq-a">Non. L'estimation dépend de la zone, du poids, de la formule et, en France métropolitaine, du mode de livraison.</div>
           </div>
@@ -786,6 +828,9 @@
             <li><a href="#zones">Zones</a></li>
             <li><a href="#devis">Devis &amp; Infos</a></li>
             <li><a href="#faq">FAQ</a></li>
+            <li><a href="conditions.html#conditions">Conditions générales</a></li>
+            <li><a href="conditions.html#donnees">Données personnelles</a></li>
+            <li><a href="conditions.html#interdits">Produits interdits</a></li>
           </ul>
         </div>
         <div>
@@ -856,6 +901,11 @@
         confort: { name: "Confort", rate: 16.25, min: 16.25 },
         premium: { name: "Premium", rate: 18.2, min: 18.2 }
       };
+      // Suppléments en € par unité, appliqués sur CHACUN des deux trajets (après la marge)
+      const SUPPLEMENTS = { elec: 5, pieces: 4 };
+      // URL de l'application web Google Apps Script (se termine par /exec)
+      const SHEET_URL = "";
+
       // ===== Dernier kilomètre : tarifs.xlsx (grille Colissimo) + marge =====
       const MARGE = 1.25; // +25 % sur le tarif Colissimo
       const GRILLE_URL = "tarifs.xlsx";
@@ -948,12 +998,16 @@
       const fmtKg = (n) => String(n).replace(".", ",") + " kg";
 
       let simDebounceTimer = null;
+      const unites = (id) => Math.max(0, Math.floor(Number(document.getElementById(id).value) || 0));
 
       function updateSim() {
         let w = parseFloat(weightEl.value);
         if (isNaN(w) || w <= 0) w = 0.1;
         const checked = document.querySelector('input[name="simFormula"]:checked');
         const cfg = AIR_RATES[checked ? checked.value : "confort"];
+        const elec = unites("simElec");
+        const pieces = unites("simPieces");
+        const supplement = elec * SUPPLEMENTS.elec + pieces * SUPPLEMENTS.pieces;
         const rawAir = w * cfg.rate;
         const air = Math.max(cfg.min, rawAir);
         simMinBadge.style.display = rawAir < cfg.min ? "inline-block" : "none";
@@ -970,13 +1024,13 @@
         const city = (cityEl.value || "").trim();
 
         const base = getLastMileBase(zone, w);
-        const lastMile = base === null ? null : base * MARGE;
+        const lastMile = base === null ? null : base * MARGE + supplement;
         const attente = grille === null ? "…" : "Sur devis";
 
         simDestLabel.textContent = city ? `${countryName} · ${city}` : countryName;
-        simTotal.innerHTML = lastMile === null ? attente : `${fmt(air + lastMile)} <small>estimé</small>`;
-        simMeta.textContent = `${cfg.name} · ${fmtKg(w)} · Arrivée France + ${zone === "FR_RETRAIT" ? "point de retrait" : "livraison à domicile"}`;
-        simAir.textContent = fmt(air);
+        simTotal.innerHTML = lastMile === null ? attente : `${fmt(air + supplement + lastMile)} <small>estimé</small>`;
+        simMeta.textContent = `${cfg.name} · ${fmtKg(w)} · Arrivée France + ${zone === "FR_RETRAIT" ? "point de retrait" : "livraison à domicile"}${elec ? ` · ${elec} électronique/informatique` : ""}${pieces ? ` · ${pieces} pièce(s)` : ""}`;
+        simAir.textContent = fmt(air + supplement);
         simCityLine.textContent = city || countryName;
         simLastMile.textContent = lastMile === null ? attente : fmt(lastMile);
 
@@ -988,6 +1042,7 @@
         simDebounceTimer = setTimeout(updateSim, 180);
       }
 
+      ["simElec", "simPieces"].forEach((id) => document.getElementById(id).addEventListener("input", updateSim));
       countryEl.addEventListener("change", updateSim);
       modeEl.addEventListener("change", updateSim);
       cityEl.addEventListener("input", scheduleUpdateSim);
@@ -1011,10 +1066,13 @@
         const formule = document.querySelector('input[name="simFormula"]:checked').value;
         document.getElementById("qDest").value = simDestLabel.textContent.replace(" · ", ", ");
         document.getElementById("qWeight").value = weightEl.value;
+        document.getElementById("qElec").value = unites("simElec");
+        document.getElementById("qPieces").value = unites("simPieces");
+        nouvelleDemande();
         const liste = document.getElementById("qFormula");
         liste.selectedIndex = ["standard", "confort", "premium"].indexOf(formule);
         document.getElementById("devis").scrollIntoView();
-        document.getElementById("qName").focus({ preventScroll: true });
+        document.getElementById("qLast").focus({ preventScroll: true });
       });
 
       // Assistant intelligent
@@ -1033,48 +1091,54 @@
         });
       });
 
-      // Formulaire de devis : récapitulatif + ouverture automatique du client mail vers jacky.rakotomalala23@gmail.com
-      const QUOTE_RECIPIENT_EMAIL = "jacky.rakotomalala23@gmail.com";
+      // Formulaire de devis : enregistrement dans Google Sheets puis remerciement
       const qForm = document.getElementById("quoteForm");
-      const sBox = document.getElementById("summaryBox");
-      const sTxt = document.getElementById("summaryText");
-      const copyBtn = document.getElementById("copyBtn");
-      qForm.addEventListener("submit", (e) => {
+      const qSubmit = document.getElementById("qSubmit");
+      const thanks = document.getElementById("thanks");
+      const formError = document.getElementById("formError");
+      const val = (id) => document.getElementById(id).value.trim();
+
+      function nouvelleDemande() {
+        thanks.hidden = true;
+        formError.hidden = true;
+        qForm.hidden = false;
+      }
+      document.getElementById("newQuote").addEventListener("click", () => { qForm.reset(); nouvelleDemande(); });
+
+      qForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        const name = document.getElementById("qName").value.trim();
-        const contact = document.getElementById("qContact").value.trim();
-        const dest = document.getElementById("qDest").value.trim();
-        const weight = document.getElementById("qWeight").value.trim();
-        const formula = document.getElementById("qFormula").value;
-        const notes = document.getElementById("qNotes").value.trim() || "Aucune";
-        const estimatedTotal = `${simTotal.textContent.trim()} (${simDestLabel.textContent}, ${simMeta.textContent})`;
-
-        const bodyText =
-          `Bonjour Mon Colis,\n\n` +
-          `Voici ma demande de devis :\n` +
-          `- Nom : ${name}\n` +
-          `- Contact : ${contact}\n` +
-          `- Destination : ${dest}\n` +
-          `- Poids : ${weight} kg\n` +
-          `- Formule : ${formula}\n` +
-          `- Estimation du simulateur : ${estimatedTotal}\n` +
-          `- Précisions : ${notes}`;
-
-        sTxt.textContent = bodyText;
-        sBox.classList.add("show");
-
-        const subject = encodeURIComponent(`Demande de devis Mon Colis — ${dest} (${weight} kg)`);
-        const body = encodeURIComponent(bodyText);
-        const mailtoUrl = `mailto:${QUOTE_RECIPIENT_EMAIL}?subject=${subject}&body=${body}`;
-        window.location.href = mailtoUrl;
-      });
-      copyBtn.addEventListener("click", () => {
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(sTxt.textContent).then(() => {
-            const old = copyBtn.textContent;
-            copyBtn.textContent = "Copié !";
-            setTimeout(() => { copyBtn.textContent = old; }, 1600);
-          });
+        updateSim();
+        const demande = {
+          nom: val("qLast"), prenom: val("qFirst"), contact: val("qContact"),
+          destination: val("qDest"), poids: val("qWeight"),
+          electronique: val("qElec") || "0", pieces: val("qPieces") || "0",
+          formule: val("qFormula"),
+          estimation: `${simTotal.textContent.trim()} (${simDestLabel.textContent}, ${simMeta.textContent})`,
+          precisions: val("qNotes"), consentement: "Oui", website: val("qWebsite")
+        };
+        formError.hidden = true;
+        qSubmit.disabled = true;
+        qSubmit.textContent = "Envoi en cours…";
+        const controle = new AbortController();
+        const minuteur = setTimeout(() => controle.abort(), 20000);
+        try {
+          if (!SHEET_URL) throw new Error("SHEET_URL non configurée");
+          const r = await fetch(SHEET_URL, { method: "POST", body: new URLSearchParams(demande), signal: controle.signal });
+          const reponse = await r.json();
+          if (!reponse.ok) throw new Error(reponse.error || "Refusé");
+          document.getElementById("thanksTitle").textContent = `Merci infiniment, ${demande.prenom} ${demande.nom} !`;
+          qForm.hidden = true;
+          thanks.hidden = false;
+          thanks.focus();
+        } catch (err) {
+          console.error(err);
+          const corps = Object.entries(demande).filter(([k]) => k !== "website").map(([k, v]) => `${k} : ${v}`).join("\n");
+          document.getElementById("mailFallback").href = `mailto:jacky.rakotomalala23@gmail.com?subject=${encodeURIComponent("Demande de devis Mon Colis")}&body=${encodeURIComponent(corps)}`;
+          formError.hidden = false;
+        } finally {
+          clearTimeout(minuteur);
+          qSubmit.disabled = false;
+          qSubmit.textContent = "Envoyer ma demande de devis";
         }
       });
 
